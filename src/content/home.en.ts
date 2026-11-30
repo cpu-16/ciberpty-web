@@ -1,22 +1,33 @@
 export const homeEn = {
-  title: 'CiberPTY | AI assistants and cybersecurity in Panama',
+  title: 'CiberPTY | AI agents, apps and cybersecurity in Panama',
   description:
-    'Your AI assistant on Telegram: send a voice note and your to-dos get done. Live projects like Tiembla and AgenteTVN, and cybersecurity for your operation.',
+    'We build with AI: agents, apps, automation and cybersecurity. Live projects you can open today, like Tiembla, Rinde and Plenas507.',
   heroCinematic: {
     eyebrow: 'CIBERPTY — PANAMA',
-    title: 'Your personal',
+    title: ['We build', 'with'],
     accent: 'AI',
-    titleEnd: 'agent',
-    subtitle: 'It chats. It organizes. It remembers.',
-    desc: 'An AI that talks with you by chat or voice, organizes your day and remembers what matters. And if your operation needs it: cybersecurity and automation.',
+    subtitle: ['Agents', 'Apps', 'Automation', 'Cybersecurity'],
     ctaPrimary: 'Message me on WhatsApp',
-    ctaSecondary: 'See AI Assistants',
+    ctaSecondary: 'See projects',
     trustLine: 'Made in Panama · Private data · Available 24/7',
-    card: {
-      tag: '[ 2026 ]',
-      title: 'Agents with memory',
-      desc: 'Your assistant runs in its own private space, with the tools you use.'
-    }
+    card: { tag: '[ PROJECTS ]', label: 'you can open today' }
+  },
+  stats: [
+    { kind: 'projects', label: 'projects you can open today' },
+    { kind: 'number', value: 3, label: 'awards in 2026' },
+    { kind: 'number', value: 83, suffix: 'K', label: 'views of the Tiembla map' }
+  ],
+  projects: {
+    anchor: 'projects',
+    kicker: 'Projects',
+    title: 'Open it today.',
+    filters: [
+      { key: 'all', label: 'All' },
+      { key: 'app', label: 'Apps' },
+      { key: 'ia', label: 'AI agents' },
+      { key: 'datos', label: 'Data' },
+      { key: 'premio', label: 'Awarded' }
+    ]
   },
   voz: {
     title: 'Send a voice note. Your assistant takes it from there.',
