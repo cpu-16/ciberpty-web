@@ -6,7 +6,7 @@ export const cyberEn = {
     kicker: 'Cybersecurity & Automation',
     titleA: 'Active defense for',
     titleB: 'critical infrastructure',
-    lead: 'Blue Team and Red Team operations, an AI-agent-assisted SOC and Zero Trust architecture on Linux, Docker and Proxmox. Defense that learns, evidence at every phase.',
+    lead: 'Blue Team, Red Team and an AI-assisted SOC, on Zero Trust.',
     cta: 'Request assessment',
     stats: [
       { num: '24/7', label: 'Coverage' },
@@ -32,18 +32,19 @@ export const cyberEn = {
     ]
   },
   services: {
-    title: 'Full coverage across the security cycle',
+    title: 'The whole security cycle',
+    stackLabel: 'Tools',
     items: [
-      { num: 'SVC.01', icon: 'shield', title: 'Blue Team Operations', desc: 'Hardening, detection and response. SIEM use cases, log ingestion, IR runbooks and continuous posture uplift.', stack: ['Wazuh', 'Hardening', 'IR Playbooks', 'SIEM'] },
-      { num: 'SVC.02', icon: 'crosshair', title: 'Red Team Assessments', desc: 'Ethical offensive simulations to validate defenses and prioritize remediation with measurable impact.', stack: ['Recon', 'Exploitation', 'Reporting'] },
-      { num: 'SVC.03', icon: 'fingerprint', title: 'Digital Forensics', desc: 'Evidence analysis, timeline reconstruction and incident support with full chain of custody.', stack: ['Volatility', 'Autopsy', 'Timeline'] },
-      { num: 'SVC.04', icon: 'gavel', title: 'Cyber Legal', desc: 'Coordination with legal counsel: technical alignment, evidence handling and formal reporting.', stack: ['Compliance', 'Governance', 'Reporting'] },
-      { num: 'SVC.05', icon: 'cpu', title: 'AI Agent Automation', desc: 'Secure workflows with agents and LLMs for SOC and IT: alert triage, enrichment and orchestration with a human in command.', stack: ['Agents', 'LLMs', 'n8n'] },
-      { num: 'SVC.06', icon: 'server', title: 'Secure Infrastructure', desc: 'Architecture and operation on Linux, Docker and Proxmox with segmentation, hardening and verified backups.', stack: ['Linux', 'Docker', 'Proxmox'] }
+      { num: 'SVC.01', icon: 'shield', title: 'Blue Team Operations', line: 'Detection, response and hardening.', stack: ['Wazuh', 'Hardening', 'IR Playbooks', 'SIEM'] },
+      { num: 'SVC.02', icon: 'crosshair', title: 'Red Team Assessments', line: 'Ethical attacks to test your defenses.', stack: ['Recon', 'Exploitation', 'Reporting'] },
+      { num: 'SVC.03', icon: 'fingerprint', title: 'Digital Forensics', line: 'Evidence and the incident timeline.', stack: ['Volatility', 'Autopsy', 'Timeline'] },
+      { num: 'SVC.04', icon: 'gavel', title: 'Cyber Legal', line: 'Evidence ready for your legal counsel.', stack: ['Compliance', 'Governance', 'Reporting'] },
+      { num: 'SVC.05', icon: 'cpu', title: 'AI Agent Automation', line: 'Alert triage with a human in command.', stack: ['Agents', 'LLMs', 'n8n'] },
+      { num: 'SVC.06', icon: 'server', title: 'Secure Infrastructure', line: 'Linux, Docker and Proxmox, segmented and backed up.', stack: ['Linux', 'Docker', 'Proxmox'] }
     ]
   },
   telemetry: {
-    title: 'Live visibility across the global perimeter',
+    title: 'Live visibility',
     mapTitle: 'GLOBAL THREAT MAP',
     legend: 'SIMULATION · LIVE',
     meters: [
@@ -77,7 +78,7 @@ export const cyberEn = {
   },
   cta: {
     title: 'Ready for your next assessment',
-    lead: 'Book a conversation to map risk, secure automation and infrastructure improvements.',
+    lead: 'We map your risks and tell you where to start.',
     button: 'Request assessment'
   }
 };
