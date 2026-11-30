@@ -122,6 +122,9 @@ const groups = {
         .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, ' ');
       const hit = main.match(/US\$\s?\d|\$\s?\d|B\/\.\s?\d/);
       check('global', 'sin precios ' + p[l], !hit, hit ? hit[0] : '');
+      // spec §8: la inclinación es solo de las tarjetas de proyecto
+      const nt = count(page(p[l]), /\sdata-tilt[\s=>]/g), np = count(page(p[l]), /\sdata-proyecto[\s=>]/g);
+      check('global', 'inclinación solo en proyectos ' + p[l], nt === np, nt + ' con inclinación · ' + np + ' proyectos');
     }
   },
 };

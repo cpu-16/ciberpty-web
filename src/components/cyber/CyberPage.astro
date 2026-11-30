@@ -64,7 +64,7 @@ const svc: Record<string, string> = {
   <h2 data-reveal>{content.services.title}</h2>
   <div class="cy-bento">
     {content.services.items.map((s: any, i: number) => (
-      <article class:list={['glass cy-svc', { 'cy-svc--wide': i === 0 || i === 4 }]} data-tilt data-reveal>
+      <article class:list={['glass cy-svc', { 'cy-svc--wide': i === 0 || i === 4 }]} data-reveal>
         <span class="cy-svc-bg" aria-hidden="true" set:html={svc[s.icon]} />
         <div class="svc-top"><span class="ico" set:html={svc[s.icon]} /><span class="badge-num">{s.num}</span></div>
         <h3>{s.title}</h3>
@@ -248,7 +248,7 @@ const svc: Record<string, string> = {
   .cy-step p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 
   /* CTA de cristal con borde de consola */
-  .cy-cta { border-left: 3px solid var(--accent); padding: clamp(1.4rem, 4vw, 2.2rem); }
+  .cy-cta { padding: clamp(1.4rem, 4vw, 2.2rem); }
   .cy-cta-prompt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 0.8rem; overflow-wrap: anywhere; }
   .cy-cta-cmd { color: var(--accent); }
   .cy-cta h2 { margin-bottom: 0.4rem; }

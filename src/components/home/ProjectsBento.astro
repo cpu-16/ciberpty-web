@@ -120,17 +120,13 @@ const sizes = (p: Project) => (p.size === 'normal' ? '(max-width: 560px) 92vw, (
     if (a) filtrar(a.dataset.setFiltro || 'all');
   });
 
-  // Videos: corren solo mientras se ven. Con movimiento reducido no arrancan solos y se quedan en el
-  // póster; los que no están dentro de un enlace traen controles para darle play a mano.
+  // Videos: corren solo mientras se ven. Con movimiento reducido (o sin autoplay) se quedan en el póster (spec §8).
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
-  const manual = (v: HTMLVideoElement) => { if (!v.closest('a')) v.controls = true; };
-  if (reduce || !('IntersectionObserver' in window)) {
-    videos.forEach(manual);
-  } else {
+  if (!reduce && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) v.play().catch(() => manual(v));
+        if (e.isIntersecting) v.play().catch(() => {});
         else v.pause();
       }),
       { threshold: 0.35 }
@@ -166,7 +162,7 @@ const sizes = (p: Project) => (p.size === 'normal' ? '(max-width: 560px) 92vw, (
   .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 1rem; grid-auto-flow: dense; }
   .ptile--big { grid-column: span 2; grid-row: span 2; }
   .ptile--wide { grid-column: span 2; }
-  .ptile { display: block; overflow: hidden; color: #e6edf3; isolation: isolate; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ptile { display: block; overflow: clip; color: #e6edf3; isolation: isolate; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ptile[hidden] { display: none; }
   .ptile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

@@ -104,7 +104,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         const tilt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.addEventListener('pointermove', (e) => {
-          const c = e.target.closest && e.target.closest('.card, .glass');
+          const c = e.target.closest && e.target.closest('.glass');
           if (!c) return;
           const r = c.getBoundingClientRect();
           const x = e.clientX - r.left, y = e.clientY - r.top;

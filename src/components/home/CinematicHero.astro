@@ -68,7 +68,7 @@ const abiertos = openCount();
     min-height: 100svh;
     display: flex;
     align-items: flex-end;
-    overflow: hidden;
+    overflow: clip; /* clip y no hidden: hidden lo vuelve contenedor de scroll y el parallax de view() se queda quieto */
     background: var(--hero-bg);
   }
   .cine-media,
