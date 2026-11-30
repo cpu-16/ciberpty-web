@@ -1,40 +1,40 @@
 export const assistantsEn = {
   title: 'AI Assistants | CiberPTY',
   description:
-    'Your personal AI agent: organizes your day, replies, remembers and helps you by chat, voice or text. Try it today.',
+    'Your personal AI agent: organizes your day, replies, remembers and listens to your voice. Plans tailored to you.',
   hero: {
     kicker: 'AI Assistants',
     titleA: 'An AI that',
     titleB: 'keeps your pace',
-    lead: 'Your personal agent that talks with you, learns your habits and remembers what matters. It organizes, replies and gets things done by chat, voice or text.',
+    lead: 'It talks with you, remembers what matters and gets things done.',
     ctaPrimary: 'Message me on WhatsApp',
     ctaSecondary: 'See how it works',
-    chips: ['Chat · Voice · Text', 'With memory', 'Available 24/7'],
-    bubbles: [
-      'Remind me to pay the power bill on Friday',
-      'Summarize this article for me',
-      'Book me a call tomorrow at 10',
-      'What are my to-dos for today?'
-    ]
+    chips: ['Chat · Voice · Text', 'With memory', 'Available 24/7']
+  },
+  what: {
+    title: 'What it does for you',
+    items: [
+      { key: 'organiza', title: 'Organizes', line: 'Your day, in order.' },
+      { key: 'responde', title: 'Replies', line: 'Drafts ready to send.' },
+      { key: 'recuerda', title: 'Remembers', line: 'What you tell it, it keeps.' },
+      { key: 'voz', title: 'Listens to your voice', line: 'Send a voice note, done.' }
+    ],
+    demo: { reply: 'Done, it is on your calendar.', remind: 'Fri 8:00 · pay the power bill' }
   },
   day: {
     title: 'A day with your agent',
-    lead: "It's not another app to open: it's someone you text. This is what a normal day looks like.",
-    items: [
-      { time: '07:00', who: 'agent', text: 'Good morning 👋 You have 2 meetings and 3 to-dos today. Most urgent: send Marta the quote before noon.' },
-      { time: '09:30', who: 'you', text: 'Forwarding you this PDF — summarize it and pull out the key dates.' },
-      { time: '12:15', who: 'you', voice: true, text: 'Voice note while driving: "book lunch with Luis on Thursday".' },
-      { time: '15:00', who: 'agent', text: 'Reminder: your 3:30 call. I left the draft reply for the client in the chat.' },
-      { time: '19:40', who: 'you', text: 'What was left pending today?' },
-      { time: '23:00', who: 'agent', text: 'You have two meetings tomorrow, and lunch with Luis is on your calendar for Thursday. Get some rest.' }
+    messages: [
+      { time: '07:00', who: 'agent', text: 'Good morning 👋 Today: 2 meetings and 3 to-dos.' },
+      { time: '12:15', who: 'you', voice: true, text: '“Book lunch with Luis on Thursday”' },
+      { time: '23:00', who: 'agent', text: 'Done: lunch with Luis on Thursday. Get some rest.' }
     ]
   },
   how: {
     title: 'How we start',
     steps: [
-      { n: '01', title: 'Tell me your routine', desc: 'A short conversation: what you do, what slips away, what eats your time.' },
-      { n: '02', title: 'I hand it to you ready', desc: 'Your agent set up on Telegram, with its own memory, in its own private space.' },
-      { n: '03', title: 'We tune it the first week', desc: 'You teach it your names, your schedule, the way you ask for things.' }
+      { n: '01', title: 'Tell me your routine', desc: 'A short chat about your day.' },
+      { n: '02', title: 'I hand it to you ready', desc: 'On Telegram, with memory and a private space.' },
+      { n: '03', title: 'We tune it together', desc: 'The first week, your way.' }
     ]
   },
   faq: {
@@ -47,8 +47,8 @@ export const assistantsEn = {
     ]
   },
   cta: {
-    title: 'Try your personal agent',
-    lead: 'Tell me what you need and we build it. Plans tailored to you.',
+    title: 'Plans tailored to you',
+    lead: 'Tell me what you need and we build it.',
     button: 'Message me on WhatsApp'
   }
 };
