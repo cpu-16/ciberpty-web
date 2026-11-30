@@ -30,31 +30,28 @@ export const homeEs = {
     ]
   },
   voz: {
-    title: 'Mándale una nota de voz. Tu asistente se encarga del resto.',
-    lead: 'Tu asistente de IA en Telegram organiza pendientes, prepara respuestas y recuerda lo que le cuentas. Lo configuro contigo, para tu día y tu negocio.',
     chat: {
-      label: 'Ejemplo de conversación con el asistente',
-      name: 'Tu asistente',
-      status: 'en línea',
       voiceLength: '0:12',
-      voiceAlt: 'Nota de voz: recuérdame pagar la luz el viernes, agenda la reunión con el proveedor el martes y respóndele a Marta lo de la cotización.',
-      reply: 'Listo, esto quedó de tu nota:',
-      done: [
-        'Te recuerdo el viernes a las 8:00 a. m. que pagues la luz.',
-        'Agendé la reunión con el proveedor el martes a las 10:00 a. m.',
-        'Te dejé lista la respuesta a Marta con la cotización.'
-      ],
-      time: '7:42 a. m.'
+      reply: 'Listo, quedó así:',
+      done: ['Pagar la luz el viernes', 'Reunión el martes, 10:00', 'Respuesta a Marta, lista']
     }
   },
-  cyber: {
-    title: 'También cuido la seguridad de tu operación.',
-    desc: 'Reviso tu infraestructura, respondo a incidentes y vigilo lo que no puede caerse. Y automatizo lo que tu equipo hoy hace a mano.',
-    cta: 'Ver Ciberseguridad'
+  services: {
+    kicker: 'Lo que hacemos',
+    title: 'Cuatro cosas,',
+    accent: 'bien hechas.',
+    items: [
+      { key: 'agents', tag: '01 / agentes', title: 'Agentes de IA', line: 'Te escucha por voz y deja hecho lo pendiente.' },
+      { key: 'apps', tag: '02 / apps', title: 'Apps y PWA', line: 'Se instalan desde el navegador.' },
+      { key: 'flows', tag: '03 / flujos', title: 'Automatización', line: 'Lo que haces a mano, corre solo.' },
+      { key: 'cyber', tag: '04 / ciber', title: 'Ciberseguridad', line: 'Reviso, respondo y vigilo.' }
+    ],
+    term: ['$ revisar servidor', '✓ 0 críticas', 'vigilando']
   },
   close: {
-    title: 'Hablas directo conmigo.',
-    desc: 'Soy Gilberto Ramos. Te armo el asistente, lo afinamos juntos la primera semana y sigo a mano cuando lo necesites.',
+    title: 'Hablas directo',
+    accent: 'conmigo.',
+    meta: 'Gilberto Ramos · Panamá · respondo el mismo día',
     cta: 'Escríbeme por WhatsApp'
   }
 };
