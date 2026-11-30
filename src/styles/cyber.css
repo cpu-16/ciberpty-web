@@ -89,13 +89,15 @@
 /* ===== Reveal on scroll ===== */
 .js-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 520ms ease, transform 520ms ease;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1), filter 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .js-motion [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
+  filter: none;
 }
 
 @media (min-width: 52.5em) {
@@ -108,6 +110,7 @@
   .js-motion [data-reveal] {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }

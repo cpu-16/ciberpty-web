@@ -1,0 +1,81 @@
+/* Cristal sobre noche verde — spec: docs/specs/2026-11-30-rediseno-cristal-bento-design.md §7–8 */
+:root { --ease-glass: cubic-bezier(0.22, 1, 0.36, 1); }
+html[data-theme='dark'] {
+  --m1: rgba(0, 255, 156, 0.30); --m2: rgba(0, 150, 130, 0.42); --m3: rgba(16, 64, 120, 0.55); --m4: rgba(76, 201, 255, 0.18);
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+  --glass-edge: rgba(255, 255, 255, 0.09);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 60px -28px rgba(0, 0, 0, 0.75);
+  --glass-deep: rgba(8, 12, 16, 0.45);
+  --glass-solid: rgba(12, 17, 23, 0.85);
+}
+html[data-theme='light'] {
+  --bg: #f4f7f5;
+  --m1: rgba(0, 200, 140, 0.20); --m2: rgba(0, 170, 160, 0.18); --m3: rgba(110, 190, 225, 0.22); --m4: rgba(0, 255, 156, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-edge: rgba(0, 0, 0, 0.06);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 44px -26px rgba(23, 34, 28, 0.28);
+  --glass-deep: rgba(8, 12, 16, 0.5);
+  --glass-solid: rgba(255, 255, 255, 0.9);
+}
+
+/* Mesh: 4 manchas difuminadas que derivan; debajo de la matrix */
+.mesh { position: fixed; inset: -20vmax; z-index: -4; pointer-events: none; filter: blur(90px) saturate(130%); opacity: 0.9; }
+.mesh i { position: absolute; border-radius: 50%; will-change: transform; }
+.mesh i:nth-child(1) { width: 55vmax; height: 55vmax; left: 5%; top: 20%; background: radial-gradient(circle, var(--m1), transparent 62%); animation: mesh1 38s var(--ease-glass) infinite alternate; }
+.mesh i:nth-child(2) { width: 60vmax; height: 60vmax; right: 0; top: 5%; background: radial-gradient(circle, var(--m2), transparent 60%); animation: mesh2 44s var(--ease-glass) infinite alternate; }
+.mesh i:nth-child(3) { width: 50vmax; height: 50vmax; left: 30%; bottom: 0; background: radial-gradient(circle, var(--m3), transparent 60%); animation: mesh3 50s var(--ease-glass) infinite alternate; }
+.mesh i:nth-child(4) { width: 30vmax; height: 30vmax; right: 20%; bottom: 20%; background: radial-gradient(circle, var(--m4), transparent 60%); animation: mesh1 32s var(--ease-glass) infinite alternate-reverse; }
+@keyframes mesh1 { to { transform: translate(18vmax, -10vmax) scale(1.15); } }
+@keyframes mesh2 { to { transform: translate(-16vmax, 14vmax) scale(0.9); } }
+@keyframes mesh3 { to { transform: translate(10vmax, -16vmax) scale(1.2); } }
+
+/* Cristal: tarjeta con luz que sigue al puntero (::after) y borde verde cercano (::before) */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--glass-shine);
+}
+html[data-theme='dark'] .glass { --muted: #93a1b1; }
+.glass::after, .glass::before {
+  content: ''; position: absolute; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+}
+.glass::after { inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 45%); }
+.glass::before {
+  inset: -1px; padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 75%, transparent), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass:hover::after, .glass:hover::before { opacity: 1; }
+}
+/* Etiqueta oscura sobre una captura: el texto se lee siempre, en los dos temas */
+.glass--deep {
+  background: var(--glass-deep); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; color: #e6edf3; --muted: #b3bfcb;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Inclinación (la pone el script del layout en [data-tilt]); vuelve suave al soltar */
+[data-tilt] { transition: transform 0.5s var(--ease-glass); }
+
+@media (max-width: 560px) {
+  .glass { -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--glass-solid); }
+  .glass--deep { background: rgba(8, 12, 16, 0.88); }
+}
+
+/* Transición entre páginas */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .site-header .brand-logo { view-transition-name: brand-logo; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesh i { animation: none; }
+}

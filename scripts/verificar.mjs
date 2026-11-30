@@ -68,7 +68,7 @@ const groups = {
   base() {
     for (const [k, p] of Object.entries(PAGES)) for (const l of ['es', 'en']) check('base', 'mesh ' + p[l], count(page(p[l]), /class="mesh[\s"]/g) === 1);
     const css = readdirSync('dist/_astro').filter((f) => f.endsWith('.css')).map((f) => readFileSync('dist/_astro/' + f, 'utf8')).join('\n') + page('/es/');
-    for (const needle of ['.glass', '@view-transition', 'prefers-reduced-motion']) check('base', 'css ' + needle, css.includes(needle));
+    for (const re of [/\.glass[\s{,:]/, /@view-transition/, /prefers-reduced-motion/]) check('base', 'css ' + re.source, re.test(css));
   },
   medios() {
     for (const l of ['es', 'en']) {

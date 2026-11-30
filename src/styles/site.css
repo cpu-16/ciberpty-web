@@ -125,22 +125,9 @@
   .split { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ===== Efectos estilo SOC (matrix, aurora, scanlines, viñeta, cursor de mira) ===== */
+/* ===== Efectos estilo SOC (matrix, scanlines, viñeta, cursor de mira) ===== */
 #matrix-canvas { position: fixed; inset: 0; z-index: -3; pointer-events: none; opacity: 0.32; }
 html[data-theme='light'] #matrix-canvas { opacity: 0.13; }
-
-.bg-aurora {
-  position: fixed; inset: 0; z-index: -4; pointer-events: none;
-  background:
-    radial-gradient(70vw 40vw at 8% -8%, var(--grad-a), transparent 55%),
-    radial-gradient(70vw 45vw at 92% -10%, var(--grad-b), transparent 50%),
-    radial-gradient(80vw 50vw at 48% 118%, var(--grad-c), transparent 55%);
-  animation: auroraDrift 22s ease-in-out infinite alternate;
-}
-@keyframes auroraDrift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(0, -1.6%, 0) scale(1.06); }
-}
 
 .scanlines {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
