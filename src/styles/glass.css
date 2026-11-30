@@ -61,8 +61,16 @@ html[data-theme='dark'] .glass { --muted: #93a1b1; }
 /* Inclinación (la pone el script del layout en [data-tilt]); vuelve suave al soltar */
 [data-tilt] { transition: transform 0.5s var(--ease-glass); }
 
-@media (max-width: 560px) {
-  .glass { -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); }
+/* Celulares y pantallas táctiles: el desenfoque en vivo encima de la matrix y del mesh traba el scroll
+   (A22, 30-nov: 20–30 % de cuadros perdidos contra 2–4 % de antes). El cristal queda semisólido y el mesh, quieto. */
+@media (hover: none), (max-width: 560px) {
+  .glass, .glass--deep { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-theme='dark'] .glass { background: linear-gradient(180deg, rgba(22, 29, 36, 0.9), rgba(12, 17, 23, 0.86)); }
+  html[data-theme='light'] .glass { background: rgba(255, 255, 255, 0.86); }
+  .glass--deep { background: rgba(8, 12, 16, 0.82); }
+  /* el mesh queda quieto y sin su blur de 90px: las manchas radiales ya son suaves por sí solas */
+  .mesh { filter: none; }
+  .mesh i { animation: none; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: var(--glass-solid); }

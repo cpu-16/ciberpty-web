@@ -99,6 +99,10 @@
   transform: translateY(0);
   filter: none;
 }
+/* en táctil la aparición es solo un fundido: subir y desenfocar decenas de tarjetas es lo que más pesa al hacer scroll en un celular */
+@media (hover: none), (max-width: 560px) {
+  .js-motion [data-reveal] { filter: none; transform: none; }
+}
 
 @media (min-width: 52.5em) {
   .main-nav {
