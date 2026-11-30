@@ -29,14 +29,12 @@ export const homeEn = {
       { key: 'premio', label: 'Awarded' }
     ]
   },
-  voz: {
+  services: {
     chat: {
       voiceLength: '0:12',
       reply: 'Done, here it is:',
       done: ['Pay the power bill Friday', 'Meeting Tuesday, 10:00', 'Reply to Marta, ready']
-    }
-  },
-  services: {
+    },
     kicker: 'What we do',
     title: 'Four things,',
     accent: 'done right.',

@@ -9,7 +9,6 @@ html[data-theme='dark'] {
   --glass-solid: rgba(12, 17, 23, 0.85);
 }
 html[data-theme='light'] {
-  --bg: #f4f7f5;
   --m1: rgba(0, 200, 140, 0.20); --m2: rgba(0, 170, 160, 0.18); --m3: rgba(110, 190, 225, 0.22); --m4: rgba(0, 255, 156, 0.12);
   --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-edge: rgba(0, 0, 0, 0.06);

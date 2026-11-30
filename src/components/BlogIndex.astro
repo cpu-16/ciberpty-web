@@ -19,7 +19,7 @@ const [featured, ...rest] = content.posts;
 </section>
 
 <section class="container section">
-  <a class="card b-featured glass" href={featured.href} data-reveal>
+  <a class="glass b-featured" href={featured.href} data-reveal>
     <div class="b-featured-media">
       <img src={featured.cover} alt="" width="1200" height="675" loading="eager" />
     </div>
@@ -33,7 +33,7 @@ const [featured, ...rest] = content.posts;
 
   <div class="b-grid">
     {rest.map((p: any) => (
-      <a class="card b-card glass" href={p.href} data-reveal>
+      <a class="glass b-card" href={p.href} data-reveal>
         <div class="b-card-media">
           <img src={p.cover} alt="" width="600" height="338" loading="lazy" />
         </div>

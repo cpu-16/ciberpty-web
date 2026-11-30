@@ -29,14 +29,12 @@ export const homeEs = {
       { key: 'premio', label: 'Premiados' }
     ]
   },
-  voz: {
+  services: {
     chat: {
       voiceLength: '0:12',
       reply: 'Listo, quedó así:',
       done: ['Pagar la luz el viernes', 'Reunión el martes, 10:00', 'Respuesta a Marta, lista']
-    }
-  },
-  services: {
+    },
     kicker: 'Lo que hacemos',
     title: 'Cuatro cosas,',
     accent: 'bien hechas.',
