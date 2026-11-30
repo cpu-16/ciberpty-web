@@ -1,0 +1,235 @@
+---
+import { PROJECTS, type Project } from '../../content/projects';
+import traza from '../../content/traza-bcip.json';
+import type { Locale } from '../../utils/site';
+
+interface Props {
+  locale: Locale;
+  content: any; // home.{es,en}.projects
+}
+
+const { locale, content: c } = Astro.props;
+
+// Traza de un sismógrafo (envolvente min/max, como la da tiembla.ciberpty.com/api/traza) → `points`
+// de una polilínea en un viewBox de 1000×100. asinh comprime los picos para que una réplica
+// grande no aplaste todo lo demás.
+function trazaPuntos(min: number[], max: number[]): string {
+  const n = Math.min(min.length, max.length);
+  if (n < 2) return '';
+  const mediana = (a: number[]) => [...a].sort((x, y) => x - y)[a.length >> 1];
+  const centro = (mediana(min) + mediana(max)) / 2;
+  // k = 2.5× el ruido típico: el fondo queda como una línea tranquila y los sismos sobresalen.
+  const k = Math.max(1, (mediana(max) - mediana(min)) * 1.25);
+  const cc = (v: number) => Math.asinh((v - centro) / k);
+  let tope = 1;
+  for (let i = 0; i < n; i++) tope = Math.max(tope, Math.abs(cc(min[i])), Math.abs(cc(max[i])));
+  const y = (v: number) => (50 - (cc(v) / tope) * 46).toFixed(1);
+  const pts: string[] = [];
+  for (let i = 0; i < n; i++) {
+    pts.push(`${((i / n) * 1000).toFixed(1)},${y(min[i])}`, `${(((i + 0.5) / n) * 1000).toFixed(1)},${y(max[i])}`);
+  }
+  return pts.join(' ');
+}
+
+const sizes = (p: Project) => (p.size === 'normal' ? '(max-width: 560px) 92vw, (max-width: 860px) 46vw, 25vw' : '(max-width: 560px) 92vw, 50vw');
+---
+
+<section class="container proy" id={c.anchor} data-bento>
+  <div class="proy-head">
+    <div>
+      <p class="kicker">{c.kicker}</p>
+      <h2>{c.title}</h2>
+    </div>
+    <div class="chips" data-filtros role="group" aria-label={c.kicker}>
+      {c.filters.map((f: any, i: number) => (
+        <button type="button" class="chip" data-filtro={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+  </div>
+
+  <div class="bento">
+    {PROJECTS.map((p) => {
+      const Tag = p.url ? 'a' : 'div';
+      const link = p.url ? { href: p.url, target: '_blank', rel: 'noopener', 'data-abrir': '' } : {};
+      return (
+        <Tag class={`glass ptile ptile--${p.size}`} data-proyecto data-t={p.tags.join(' ')} data-tilt data-reveal style={`view-transition-name: p-${p.slug}`} {...link}>
+          <span class={`badge${p.badge.tone === 'gold' ? ' badge--gold' : ''}`}>
+            {p.badge.tone === 'flag' && <Fragment set:html={`<svg class="flag" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect x="15" width="15" height="10" fill="#da121a"/><rect y="10" width="15" height="10" fill="#072357"/><polygon fill="#072357" points="7.50,2.40 8.12,4.15 9.97,4.20 8.50,5.32 9.03,7.10 7.50,6.05 5.97,7.10 6.50,5.32 5.03,4.20 6.88,4.15"/><polygon fill="#da121a" points="22.50,12.40 23.12,14.15 24.97,14.20 23.50,15.32 24.03,17.10 22.50,16.05 20.97,17.10 21.50,15.32 20.03,14.20 21.88,14.15"/></svg>`} />}{p.badge[locale]}
+          </span>
+          <div class="media" aria-hidden="true">
+            {p.media.kind === 'video' && (
+              <video data-loop muted loop playsinline preload="none" poster={p.media.poster}><source src={p.media.src} type="video/mp4" /></video>
+            )}
+            {p.media.kind === 'image' && (
+              <img src={p.media.src} srcset={p.media.srcset} sizes={sizes(p)} width="800" height="500" loading="lazy" decoding="async" alt="" />
+            )}
+            {p.media.kind === 'duo' && (
+              <div class="duo">
+                {p.media.items.map((m) => (
+                  <video data-loop muted loop playsinline preload="none" poster={m.poster}><source src={m.src} type="video/mp4" /></video>
+                ))}
+              </div>
+            )}
+          </div>
+          <div class="shade" aria-hidden="true"></div>
+          <div class="info glass--deep">
+            <div class="info-txt">
+              {p.trace && (
+                <svg class="traza" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={trazaPuntos(traza.min, traza.max)} /></svg>
+              )}
+              <h3>{p.name}</h3>
+              <p>{p.line[locale]}</p>
+              {p.links && (
+                <div class="links">
+                  {p.links.map((l) => (
+                    <a href={l.url} target="_blank" rel="noopener" data-abrir>{l.label} <span aria-hidden="true">↗</span></a>
+                  ))}
+                </div>
+              )}
+            </div>
+            {p.url && <span class="go" aria-hidden="true">↗</span>}
+          </div>
+        </Tag>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  // Filtros: cada chip deja a la vista las tarjetas con su etiqueta («all» = todas). Con View
+  // Transitions el bento se reacomoda animado; sin soporte (o con movimiento reducido), cambio directo.
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filtros] .chip')];
+  const tiles = [...document.querySelectorAll<HTMLElement>('[data-proyecto]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function filtrar(key: string) {
+    const aplicar = () => {
+      chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === key)));
+      tiles.forEach((t) => { t.hidden = key !== 'all' && !(t.dataset.t || '').split(' ').includes(key); });
+    };
+    if (!reduce && 'startViewTransition' in document) (document as any).startViewTransition(aplicar);
+    else aplicar();
+  }
+  chips.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro || 'all')));
+  // Enlaces de otras secciones que llegan con un filtro puesto (la tarjeta «Apps y PWA»)
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('[data-set-filtro]');
+    if (a) filtrar(a.dataset.setFiltro || 'all');
+  });
+
+  // Videos: corren solo mientras se ven. Con movimiento reducido no arrancan solos y se quedan en el
+  // póster; los que no están dentro de un enlace traen controles para darle play a mano.
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+  const manual = (v: HTMLVideoElement) => { if (!v.closest('a')) v.controls = true; };
+  if (reduce || !('IntersectionObserver' in window)) {
+    videos.forEach(manual);
+  } else {
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => manual(v));
+        else v.pause();
+      }),
+      { threshold: 0.35 }
+    );
+    videos.forEach((v) => obs.observe(v));
+  }
+
+  // La traza de Tiembla se dibuja una vez, al entrar en pantalla
+  const tr = document.querySelector('.traza');
+  if (tr && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e], o) => {
+      if (e.isIntersecting) { o.disconnect(); tr.classList.add('is-drawn'); }
+    }, { threshold: 0.6 }).observe(tr.parentElement!); // la traza recortada tiene área 0: se observa su texto
+  } else tr?.classList.add('is-drawn');
+</script>
+
+<style>
+  .proy { padding-top: clamp(4.5rem, 10vw, 7rem); }
+  .proy-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: 1.6rem; }
+  .proy-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.02; margin: 0.5rem 0 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    min-height: 44px; padding: 0 1rem; border-radius: 999px; cursor: pointer;
+    font-family: var(--font-mono); font-size: 0.76rem;
+    color: var(--muted); background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .chip:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--btn-primary-text); }
+
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 1rem; grid-auto-flow: dense; }
+  .ptile--big { grid-column: span 2; grid-row: span 2; }
+  .ptile--wide { grid-column: span 2; }
+  .ptile { display: block; overflow: hidden; color: #e6edf3; isolation: isolate; }
+  .ptile[hidden] { display: none; }
+  .ptile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .media { position: absolute; inset: -14% 0; z-index: -1; }
+  .media img, .media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transform: scale(1.04); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .media img { object-position: left top; } /* las capturas traen el titular a la izquierda */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(5, 6, 8, 0.55) 62%, rgba(5, 6, 8, 0.92)); }
+
+  .badge {
+    position: absolute; top: 0.8rem; left: 0.8rem; display: inline-flex; align-items: center; gap: 0.4em;
+    font-family: var(--font-mono); font-size: 0.68rem; padding: 0.38rem 0.65rem; border-radius: 999px;
+    background: rgba(5, 6, 8, 0.55); border: 1px solid rgba(0, 255, 156, 0.3); color: #dfffee;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .badge--gold { border-color: rgba(255, 206, 84, 0.55); color: #ffe7a6; }
+  .badge :global(.flag) { border-radius: 2px; }
+
+  .info { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: 0.9rem 1rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8rem; }
+  .info-txt { min-width: 0; }
+  .info h3 { margin: 0; font-size: 1.12rem; letter-spacing: -0.02em; font-weight: 600; color: #f2f7f5; }
+  .info p { margin: 0.22rem 0 0; font-size: 0.8rem; line-height: 1.35; color: var(--muted); }
+  .go { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(0, 255, 156, 0.35); color: #00ff9c; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .links a { display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; padding: 0 0.9rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.74rem; color: #00ff9c; border: 1px solid rgba(0, 255, 156, 0.35); transition: background-color 0.25s ease; }
+  .links a:hover { background: rgba(0, 255, 156, 0.14); }
+  .links a:focus-visible { outline: 2px solid #00ff9c; outline-offset: 2px; }
+
+  .ptile--normal .info { left: 0.55rem; right: 0.55rem; bottom: 0.55rem; padding: 0.7rem 0.8rem; border-radius: 13px; }
+  .ptile--normal h3 { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptile--normal p { font-size: 0.74rem; }
+  .ptile--normal .go { width: 28px; height: 28px; font-size: 0.8rem; }
+  .ptile--big h3 { font-size: 1.7rem; }
+  .ptile--big .info { padding: 1.2rem 1.3rem; }
+
+  .traza { display: block; width: 100%; max-width: 22rem; height: 30px; margin: 0 0 0.5rem; }
+  .traza polyline { fill: none; stroke: #00ff9c; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  :global(.js-motion) .traza { clip-path: inset(0 100% 0 0); }
+  :global(.js-motion) .traza.is-drawn { clip-path: inset(0 0 0 0); transition: clip-path 1.4s cubic-bezier(0.3, 0.1, 0.2, 1) 0.2s; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ptile:hover .media img, .ptile:hover .media video { transform: scale(1.1); }
+    .ptile:hover .go { transform: rotate(-45deg); background: rgba(0, 255, 156, 0.14); }
+  }
+  /* parallax de las capturas al hacer scroll (sin soporte: quietas) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .media { animation: tile-par linear both; animation-timeline: view(); }
+      @keyframes tile-par { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js-motion) .traza { clip-path: none; }
+    .media img, .media video, .go { transition: none; }
+  }
+
+  @media (max-width: 860px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; grid-auto-rows: 260px; }
+    .ptile--big, .ptile--wide { grid-column: span 1; }
+    .chips {
+      flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: -4vw; padding-inline: 4vw; width: 100vw;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; scroll-snap-align: start; }
+  }
+</style>

@@ -47,45 +47,6 @@ export const homeEn = {
       time: '7:42 a.m.'
     }
   },
-  work: {
-    title: 'Work you can open today',
-    tiembla: {
-      ticket: 'A relief initiative for Panama',
-      desc: 'When a magnitude 7.7 earthquake shook Azuero, Panama, on October 9, we put Tiembla online the next day to help: live aftershocks, the official odds of another strong quake, damage by community and where to bring aid. Free, with the source of every figure.',
-      note: 'The aftershock map passed 83 thousand views on Instagram.',
-      cta: 'Open Tiembla (in Spanish)',
-      videoAlt: 'A walk through Tiembla on a phone'
-    },
-    tvn: {
-      award: '1st place, hackIAthon 2026',
-      desc: 'An editorial copilot for TVN Media. It ranks the news by priority, assembles the evidence and a draft, and abstains when it cannot find a source to back it up.',
-      credit: 'Built together with',
-      videoAlt: 'AgenteTVN ranking news, showing evidence and abstaining without a source'
-    },
-    n50: {
-      when: 'Build in a day, August 19, 2026',
-      title: 'Nivel 50, the Social Security hackathon',
-      desc: 'One day to solve real problems for Panama’s Social Security Fund (CSS). Teaming up with Agustín Sánchez, we brought two projects and both made the podium.',
-      items: [
-        {
-          slug: 'cupocascada',
-          name: 'Cupo Cascada',
-          award: 'Grand Prize',
-          desc: 'Recovers lost appointment slots and reassigns them with a public priority formula.',
-          cta: 'See the demo',
-          videoAlt: 'Cupo Cascada demo'
-        },
-        {
-          slug: 'cuotasclaras',
-          name: 'Cuotas Claras',
-          award: '3rd place',
-          desc: 'Reviews contribution history and separates what can be claimed, citing the article of law.',
-          cta: 'See the demo',
-          videoAlt: 'Cuotas Claras demo'
-        }
-      ]
-    }
-  },
   cyber: {
     title: 'I also take care of your operation’s security.',
     desc: 'I review your infrastructure, respond to incidents and watch what can’t go down. And I automate what your team still does by hand.',
