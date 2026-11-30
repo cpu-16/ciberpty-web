@@ -24,27 +24,11 @@
 }
 .lead { margin-top: 1.05rem; max-width: 60ch; color: var(--muted); font-size: clamp(0.95rem, 1.3vw, 1.05rem); line-height: 1.65; }
 
+.acc { color: var(--accent); }
+
 .kicker { color: var(--accent); font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; }
 
 .section-head { margin-bottom: 0.4rem; }
-
-.grid2, .grid3, .grid4 { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.2rem; }
-
-/* Spotlight: halo que sigue el cursor dentro de la card (setea --mx/--my el script del layout) */
-@media (pointer: fine) {
-  .tile, .arm, .post-card, .project-card, .cta-box { position: relative; }
-  .tile::after, .arm::after, .post-card::after, .project-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
-    opacity: 0;
-    transition: opacity 260ms ease;
-    pointer-events: none;
-  }
-  .tile:hover::after, .arm:hover::after, .post-card:hover::after, .project-card:hover::after { opacity: 1; }
-}
 
 /* Border-beam: destello que recorre el borde (terminales del hero y CTA) */
 @property --bb-angle {
@@ -71,10 +55,6 @@
 @keyframes bbSpin { to { --bb-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .border-beam::after { display: none; } }
 
-.tile { transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
-.tile:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--card-border)); box-shadow: 0 16px 34px color-mix(in srgb, var(--accent) 14%, transparent); }
-.tile h3 { margin: 0.2rem 0 0.45rem; }
-.tile p { color: var(--muted); margin: 0; }
 
 .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); margin-bottom: 0.7rem; }
 .ico.red { color: var(--crit); background: color-mix(in srgb, var(--crit) 14%, transparent); }
@@ -84,11 +64,6 @@
 
 .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
 .pill { border: 1px solid var(--line); border-radius: 999px; padding: 0.24rem 0.62rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
-
-.steps { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.2rem; }
-.step .num { font-family: var(--font-mono); font-size: 1.3rem; color: var(--accent); }
-.step h3 { margin: 0.4rem 0; }
-.step p { color: var(--muted); margin: 0; }
 
 .list-cards { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.6rem; grid-template-columns: 1fr; }
 .list-cards li { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 0.75rem 0.9rem; background: color-mix(in srgb, var(--panel) 80%, transparent); }
@@ -117,10 +92,6 @@
 .arm .more { margin-top: auto; color: var(--accent); font-weight: 600; font-family: var(--font-mono); font-size: 0.85rem; }
 
 @media (min-width: 840px) {
-  .grid2 { grid-template-columns: repeat(2, 1fr); }
-  .grid3 { grid-template-columns: repeat(3, 1fr); }
-  .grid4 { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: repeat(3, 1fr); }
   .list-cards { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: repeat(2, 1fr); }
 }

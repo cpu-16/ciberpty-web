@@ -62,7 +62,7 @@ const t =
 <section class="container section">
   <div class="c-grid">
     {t.cards.map((c) => (
-      <a class="card tile c-card glass" href={c.href} target="_blank" rel="noreferrer" data-reveal>
+      <a class="glass c-card" href={c.href} target="_blank" rel="noreferrer" data-reveal>
         <span class="c-ico" set:html={c.icon} />
         <span class="c-k">{c.k}</span>
         <span class="c-v">{c.v}</span>
@@ -107,6 +107,8 @@ const t =
 
   .c-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 0.4rem; }
   .c-card { display: flex; flex-direction: column; gap: 0.15rem; padding: 1.4rem; transition: transform 200ms ease, border-color 200ms ease; }
+  .c-card h3 { margin: 0.2rem 0 0.45rem; }
+  .c-card p { color: var(--muted); margin: 0; }
   .c-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--card-border)); }
   .c-ico {
     display: grid;

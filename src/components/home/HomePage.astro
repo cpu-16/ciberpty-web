@@ -1,5 +1,5 @@
 ---
-import { SITE, pagePath, type Locale } from '../../utils/site';
+import { SITE, type Locale } from '../../utils/site';
 import CinematicHero from './CinematicHero.astro';
 import ProjectsBento from './ProjectsBento.astro';
 import ServicesBento from './ServicesBento.astro';
@@ -29,7 +29,7 @@ const abiertos = openCount();
   })}
 </section>
 <ProjectsBento locale={locale} content={content.projects} />
-<ServicesBento locale={locale} content={content.services} voz={content.voz} anchor={content.projects.anchor} />
+<ServicesBento locale={locale} content={content.services} anchor={content.projects.anchor} />
 
 <section class="container cierre">
   <div class="glass cierre-card" data-reveal>
@@ -38,8 +38,8 @@ const abiertos = openCount();
       <p>{content.close.meta}</p>
     </div>
     <div class="cierre-ctas">
-      <a class="cierre-btn" href={SITE.whatsapp} target="_blank" rel="noreferrer">{content.close.cta}</a>
-      <a class="cierre-btn cierre-btn--ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="btn btn-primary cierre-btn" href={SITE.whatsapp} target="_blank" rel="noreferrer">{content.close.cta}</a>
+      <a class="btn cierre-btn cierre-ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
   </div>
 </section>
@@ -83,20 +83,12 @@ const abiertos = openCount();
     .cifra-l { margin: 0; }
   }
 
-  .acc { color: var(--accent); }
   .cierre { padding: clamp(4.5rem, 10vw, 7rem) 0 clamp(4.5rem, 10vw, 7rem); }
   .cierre-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 2rem; padding: clamp(1.6rem, 4vw, 3rem); }
   .cierre-card h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); letter-spacing: -0.035em; margin: 0; }
   .cierre-card p { color: var(--muted); margin: 0.6rem 0 0; font-family: var(--font-mono); font-size: 0.8rem; }
   .cierre-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .cierre-btn {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0.8rem 1.5rem; border-radius: 999px;
-    background: var(--accent); color: var(--btn-primary-text); font-family: var(--font-display); font-weight: 600;
-    transition: transform 0.15s ease, filter 0.2s ease;
-  }
-  .cierre-btn:hover { filter: brightness(1.08); }
-  .cierre-btn:active { transform: scale(0.97); }
-  .cierre-btn--ghost { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 16%, transparent); font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem; }
-  .cierre-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  /* el correo va como píldora tenue en mono; el botón base es el global .btn */
+  .cierre-ghost { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); border-color: color-mix(in srgb, var(--text) 16%, transparent); font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem; }
   @media (max-width: 560px) { .cierre-ctas, .cierre-btn { width: 100%; } .cierre-btn { justify-content: center; } }
 </style>
