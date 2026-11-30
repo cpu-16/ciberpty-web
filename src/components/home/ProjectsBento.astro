@@ -105,6 +105,7 @@ const sizes = (p: Project) => (p.size === 'normal' ? '(max-width: 560px) 92vw, (
     const aplicar = () => {
       chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === key)));
       tiles.forEach((t) => { t.hidden = key !== 'all' && !(t.dataset.t || '').split(' ').includes(key); });
+      tiles[0]?.parentElement?.scrollTo({ left: 0 }); // en el carrusel del celular, el filtro arranca desde la primera
     };
     if (!reduce && 'startViewTransition' in document) {
       // los nombres solo viven durante el filtro: así salir de Inicio no captura 11 tarjetas
@@ -121,8 +122,17 @@ const sizes = (p: Project) => (p.size === 'normal' ? '(max-width: 560px) 92vw, (
   });
 
   // Videos: corren solo mientras se ven. Con movimiento reducido (o sin autoplay) se quedan en el póster (spec §8).
+  // En táctil tampoco arrancan solos (escalera §8, paso 3): póster, y en las tarjetas sin enlace se reproducen al tocar.
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
-  if (!reduce && 'IntersectionObserver' in window) {
+  const tactil = matchMedia('(hover: none)').matches;
+  if (tactil && !reduce) document.querySelectorAll<HTMLElement>('div.ptile').forEach((t) => {
+    const vs = t.querySelectorAll('video');
+    if (vs.length) t.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) return;
+      vs.forEach((v) => (v.paused ? v.play().catch(() => {}) : v.pause()));
+    });
+  });
+  if (!reduce && !tactil && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         const v = e.target as HTMLVideoElement;
@@ -223,8 +233,15 @@ const sizes = (p: Project) => (p.size === 'normal' ? '(max-width: 560px) 92vw, (
     .bento { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    .bento { grid-template-columns: 1fr; grid-auto-rows: 260px; }
-    .ptile--big, .ptile--wide { grid-column: span 1; }
+    /* carrusel: se desliza de lado y la página no se alarga con 11 tarjetas; asoma la siguiente */
+    .bento {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; grid-auto-rows: 340px;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: -4vw; padding-inline: 4vw; scroll-padding-inline: 4vw; padding-bottom: 0.3rem;
+    }
+    .bento::-webkit-scrollbar { display: none; }
+    .ptile--big, .ptile--wide { grid-column: auto; grid-row: auto; }
+    .ptile { scroll-snap-align: start; }
     .chips {
       flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
       margin-inline: -4vw; padding-inline: 4vw; width: 100vw;
