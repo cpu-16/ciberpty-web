@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+// ponytail: hereda el canonical de Inicio del layout; Google no lo toma en cuenta en una respuesta 404
+---
+
+<SiteLayout locale="es" pageKey="home" title="Página no encontrada | CiberPTY" description="Esta página no existe.">
+  <section class="page-hero container">
+    <div data-reveal>
+      <p class="kicker">Error 404</p>
+      <h1 class="page-title">Esta página no existe<span class="nf-dot">.</span></h1>
+      <p class="lead">El enlace puede estar viejo o mal escrito. <span lang="en">This page doesn't exist.</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/es/">Ir al inicio</a>
+        <a class="btn btn-secondary" href="/en/" lang="en">Go to home</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .nf-dot { color: var(--accent); }
+</style>
