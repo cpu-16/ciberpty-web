@@ -53,6 +53,19 @@ for (const tema of ['dark', 'light']) for (const w of [390, 1440]) {
     // vista normal además de la página completa: la captura completa estira el alto y esconde la tarjeta del hero
     await pg.screenshot({ path: out + '/' + slug(p) + '-' + w + '-' + tema + '-vista.png' });
     await pg.screenshot({ path: out + '/' + slug(p) + '-' + w + '-' + tema + '.png', fullPage: true });
+    if (tema === 'dark' && w === 1440) {
+      // parallax: el timeline de view() tiene que ser el scroll de la página, no la tarjeta que lo recorta
+      const px = await pg.evaluate(() => {
+        const els = [...document.querySelectorAll('.ptile .media, .cine-media')];
+        const malos = els.filter((el) => !el.getAnimations().some((a) => a.timeline && a.timeline.source === document.scrollingElement));
+        const s = malos[0]?.getAnimations()[0]?.timeline?.source;
+        return { n: els.length, malos: malos.length, fuente: s ? s.tagName.toLowerCase() + '.' + String(s.className).split(' ')[0] : '' };
+      });
+      if (px.n) check('chromium parallax atado al scroll ' + p, !px.malos, px.malos + ' de ' + px.n + (px.fuente ? ' · fuente ' + px.fuente : ''));
+      // spec §4: nada de bordes de color a un solo lado en las tarjetas de cristal
+      const lados = await pg.evaluate(() => [...document.querySelectorAll('.glass')].filter((e) => { const s = getComputedStyle(e); return s.borderLeftWidth !== s.borderRightWidth; }).map((e) => String(e.className).split(' ').slice(0, 2).join('.')));
+      check('cristal sin borde de un lado ' + p, !lados.length, lados.slice(0, 3).join(' '));
+    }
     if (tema === 'dark' && w === 1440 && await pg.locator('[data-filtros]').count()) {
       const f = await filtrosOk(pg); check('chromium filtros ' + p, !f.length, f.join(' · '));
     }
@@ -80,6 +93,14 @@ for (const tema of ['dark', 'light']) for (const w of [390, 1440]) {
     await goto(pg, base + p); await pg.waitForTimeout(1500);
     const n = await pg.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => parseFloat(getComputedStyle(e).opacity) < 1).length);
     check('reducido sin invisibles ' + p, n === 0, n ? n + ' con opacidad < 1' : '');
+    // spec §8: en reducido los videos de proyectos quedan en póster (sin barras nativas escondidas), las cifras
+    // muestran su número final y las demos no se enciman (en Asistentes, «…» y la respuesta comparten celda)
+    const rv = await pg.evaluate(() => ({
+      videos: [...document.querySelectorAll('.ptile video')].filter((v) => v.controls || !v.paused).length,
+      cifras: [...document.querySelectorAll('[data-count]')].filter((e) => !e.textContent.trim().startsWith(e.dataset.count)).length,
+      encimadas: [...document.querySelectorAll('.d-reply')].filter((r) => [...r.children].filter((c) => { const s = getComputedStyle(c); return s.display !== 'none' && parseFloat(s.opacity) > 0; }).length > 1).length
+    }));
+    check('reducido videos en póster, cifras finales y demos sin encimar ' + p, !rv.videos && !rv.cifras && !rv.encimadas, JSON.stringify(rv));
   }
   await ctx.close();
 }
