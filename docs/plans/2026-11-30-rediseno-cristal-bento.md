@@ -62,7 +62,7 @@ La navegación (`NAV` en `site.ts`) no cambia: a los proyectos se llega por «Ve
 
 ---
 
-### Tarea 1: Rama, spec y verificador de `dist/`
+### Task 1: Rama, spec y verificador de `dist/`
 
 **Files:**
 - Create: `scripts/verificar.mjs`
@@ -94,7 +94,7 @@ assert.equal(visibleWords('<main><svg><text>no</text></svg><p>sí</p><style>.a{}
 - [ ] **Step 4:** `npm run build && npm run verificar`. Esperado: autoprueba OK; `FAIL` en `base`, `inicio`, `asistentes` y `ciber` (el sitio todavía es el de hoy); `global` en PASS. Anotar en el commit las palabras de hoy que reporta (deberían rondar Inicio 434, Asistentes 273, Ciberseguridad 341).
 - [ ] **Step 5:** Commit `scripts: verificador de dist (palabras, proyectos, cifras, medios)`. No hacer push todavía: el CI fallaría a propósito hasta la Tarea 8.
 
-### Tarea 2: Sistema de cristal, mesh y QA de navegador
+### Task 2: Sistema de cristal, mesh y QA de navegador
 
 **Files:**
 - Create: `src/styles/glass.css`, `scripts/qa-navegador.py`
@@ -114,7 +114,7 @@ assert.equal(visibleWords('<main><svg><text>no</text></svg><p>sí</p><style>.a{}
 - [ ] **Step 4:** `npm run build && npm run verificar base` → PASS. Correr `qa-navegador.py` en la torre → PASS. Revisar las capturas: Contacto y Blog con cristal sobre el mesh, en oscuro y claro, sin texto ilegible.
 - [ ] **Step 5:** Commit `estilo: cristal y gradiente mesh en todo el sitio`.
 
-### Tarea 3: Datos de proyectos y capturas de las apps
+### Task 3: Datos de proyectos y capturas de las apps
 
 **Files:**
 - Create: `src/content/projects.ts`, `scripts/capturas-apps.py`, `public/trabajo/{canal,plenas507,stickers507,rinde,tunave,surco,tiempoabierto,hastati}-{800,400}.webp`, `public/trabajo/{rinde,tunave,surco}-movil.webp`
@@ -150,7 +150,7 @@ export function openCount(list?: Project[]): number; // (url ? 1 : 0) + (links?.
 - [ ] **Step 4:** `npm run build` (los tipos compilan) y `ls -l public/trabajo/*.webp` → 19 archivos, todos ≤ 122880 bytes.
 - [ ] **Step 5:** Commit `contenido: datos de proyectos y capturas de las apps`.
 
-### Tarea 4: Hero nuevo y cifras de Inicio
+### Task 4: Hero nuevo y cifras de Inicio
 
 **Files:**
 - Modify: `src/components/home/CinematicHero.astro`, `src/content/home.{es,en}.ts`, `src/components/home/HomePage.astro` (agregar las cifras debajo del hero; el resto de Inicio se reemplaza en las Tareas 5 y 6)
@@ -177,7 +177,7 @@ close: { title: string; accent: string; meta: string; cta: string };
 - [ ] **Step 3:** `npm run build && npm run verificar inicio` → la cifra existe y vale 11 (el chequeo de igualdad con `[data-abrir]` sigue en FAIL hasta la Tarea 5). Capturas de `/es/` y `/en/` con `qa-navegador.py`: en 320 px «CONSTRUIMOS» no se parte; los CTA van uno debajo del otro; la tarjeta del hero sigue oculta en ≤ 980 px (regla de hoy en `CinematicHero.astro`, no se toca).
 - [ ] **Step 4:** Commit `inicio: hero «Construimos con IA» y cifras`.
 
-### Tarea 5: Bento de proyectos
+### Task 5: Bento de proyectos
 
 **Files:**
 - Create: `src/components/home/ProjectsBento.astro`
@@ -199,7 +199,7 @@ close: { title: string; accent: string; meta: string; cta: string };
 - [ ] **Step 4: Prueba de Review Focus.** Extender `qa-navegador.py`: en Chromium y en Firefox, clic en «Apps» → quedan visibles solo las tarjetas con `app` en `data-t`; clic en «Todo» → las 11. Sin `pageerror`. Correr en la torre → PASS. Capturas 390/1440 en oscuro y claro: nada se sale, las etiquetas no tapan el nombre y las insignias se leen.
 - [ ] **Step 5:** Commit `inicio: bento de proyectos con filtros`.
 
-### Tarea 6: Servicios y cierre de Inicio
+### Task 6: Servicios y cierre de Inicio
 
 **Files:**
 - Create: `src/components/home/ServicesBento.astro`
@@ -219,7 +219,7 @@ close: { title: string; accent: string; meta: string; cta: string };
 - [ ] **Step 3:** `npm run build && npm run verificar inicio` → PASS completo (palabras ≤ 260 en es y en). `qa-navegador.py` en la torre → PASS; revisar las capturas de servicios a 390, 860 y 1440.
 - [ ] **Step 4:** Commit `inicio: servicios con microanimaciones y cierre`.
 
-### Tarea 7: Asistentes
+### Task 7: Asistentes
 
 **Files:**
 - Modify: `src/components/assistants/AssistantsPage.astro`, `src/content/assistants.{es,en}.ts`
@@ -238,7 +238,7 @@ close: { title: string; accent: string; meta: string; cta: string };
 - [ ] **Step 3:** `npm run build && npm run verificar asistentes global` → PASS. Capturas de `/es/asistentes/` y `/en/assistants/` con `qa-navegador.py` → PASS.
 - [ ] **Step 4:** Commit `asistentes: menos texto, bento de cristal y preguntas plegables`.
 
-### Tarea 8: Ciberseguridad
+### Task 8: Ciberseguridad
 
 **Files:**
 - Modify: `src/components/cyber/CyberPage.astro`, `src/content/cyber.{es,en}.ts`
@@ -255,7 +255,7 @@ close: { title: string; accent: string; meta: string; cta: string };
 - [ ] **Step 3:** `npm run build && npm run verificar` → **todo** en PASS (es la primera vez). `qa-navegador.py` con todas las páginas → PASS.
 - [ ] **Step 4:** Commit `ciberseguridad: bento de cristal, stepper y menos texto`. Push de la rama (`git push -u origin feat/rediseno-cristal-bento`): ya debe pasar el CI.
 
-### Tarea 9: QA final, celulares y entrega
+### Task 9: QA final, celulares y entrega
 
 **Files:** ninguno de código, salvo correcciones que salgan de esta tarea (con su propio commit).
 
