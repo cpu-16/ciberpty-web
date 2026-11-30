@@ -35,11 +35,11 @@ const svc: Record<string, string> = {
   </div>
 
   <div class="cy-hero-side" data-reveal>
-    <div class="card term">
+    <div class="card term" data-demo>
       <div class="term-head"><span>{content.hero.termTitle}</span><span class="term-status">CONNECTED</span></div>
       <div class="term-line"><span id="term-typed" data-lines={JSON.stringify(content.hero.termLines)}></span><span class="term-cursor"></span></div>
     </div>
-    <div class="card fw">
+    <div class="card fw" data-demo>
       <div class="fw-head"><span>{content.firewall.head}</span><span class="fw-live"><span class="fw-dot"></span>{content.firewall.live}</span></div>
       {content.firewall.readouts.map((r: any) => (
         <div class="fw-row"><span>{r.label}</span><span class={r.ok ? 'ok' : ''}>{r.value}</span></div>
@@ -49,7 +49,7 @@ const svc: Record<string, string> = {
 </section>
 
 <!-- TICKER DE OPERACIONES (firma de esta página) -->
-<div class="cy-ticker" aria-hidden="true">
+<div class="cy-ticker" aria-hidden="true" data-demo>
   <div class="cy-ticker-track">
     {[0, 1].map(() => (
       <span class="cy-ticker-seg">
@@ -59,30 +59,34 @@ const svc: Record<string, string> = {
   </div>
 </div>
 
-<!-- SERVICES -->
+<!-- SERVICIOS: bento de cristal -->
 <section class="container section">
   <h2 data-reveal>{content.services.title}</h2>
-  <div class="grid3">
-    {content.services.items.map((s: any) => (
-      <article class="card tile" data-reveal>
+  <div class="cy-bento">
+    {content.services.items.map((s: any, i: number) => (
+      <article class:list={['glass cy-svc', { 'cy-svc--wide': i === 0 || i === 4 }]} data-tilt data-reveal>
+        <span class="cy-svc-bg" aria-hidden="true" set:html={svc[s.icon]} />
         <div class="svc-top"><span class="ico" set:html={svc[s.icon]} /><span class="badge-num">{s.num}</span></div>
         <h3>{s.title}</h3>
-        <p>{s.desc}</p>
-        <div class="pill-row">{s.stack.map((x: string) => <span class="pill">{x}</span>)}</div>
+        <p>{s.line}</p>
+        <details class="cy-more">
+          <summary>{content.services.stackLabel}</summary>
+          <div class="pill-row">{s.stack.map((x: string) => <span class="pill">{x}</span>)}</div>
+        </details>
       </article>
     ))}
   </div>
 </section>
 
-<!-- TELEMETRY -->
+<!-- TELEMETRÍA (simulada, y lo dice) -->
 <section class="container section">
   <h2 data-reveal>{content.telemetry.title}</h2>
   <div class="cy-telemetry" data-reveal>
-    <div class="card tele-map">
-      <div class="tele-map-head"><span>{content.telemetry.mapTitle}</span><span class="tele-legend">{content.telemetry.legend}</span></div>
+    <div class="glass tele-map">
+      <div class="tele-map-head"><span data-demo>{content.telemetry.mapTitle}</span><span class="tele-legend">{content.telemetry.legend}</span></div>
       <canvas id="globe" class="globe"></canvas>
     </div>
-    <div class="card tele-meters">
+    <div class="glass tele-meters" data-demo>
       {content.telemetry.meters.map((m: any) => (
         <div class="meter">
           <div class="meter-top"><span>{m.label}</span><span class="meter-val">{m.val}</span></div>
@@ -93,30 +97,42 @@ const svc: Record<string, string> = {
   </div>
 </section>
 
-<!-- STACK -->
+<!-- HERRAMIENTAS: franja con marquee -->
 <section class="container section">
   <h2 data-reveal>{content.stack.title}</h2>
-  <div class="cy-tools" data-reveal>
-    {content.stack.items.map((t: any) => (
-      <div class="cy-tool"><img src={t.icon} alt={t.name} loading="lazy" /><span>{t.name}</span></div>
-    ))}
+  <div class="glass cy-marquee" data-reveal>
+    <div class="cy-marquee-track">
+      {[0, 1].map((copia) => (
+        <div class="cy-marquee-seg" aria-hidden={copia ? 'true' : undefined} data-demo={copia ? '' : undefined}>
+          {content.stack.items.map((t: any) => (
+            <span class="cy-tool"><img src={t.icon} alt="" width="26" height="26" loading="lazy" /><span>{t.name}</span></span>
+          ))}
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
-<!-- METHOD -->
+<!-- MÉTODO: stepper de 4 fases -->
 <section class="container section">
   <h2 data-reveal>{content.method.title}</h2>
-  <div class="grid4">
+  <ol class="cy-steps" data-reveal>
     {content.method.steps.map((s: any) => (
-      <article class="card step" data-reveal><span class="num">{s.n}</span><h3>{s.title}</h3><p>{s.desc}</p></article>
+      <li class="glass cy-step">
+        <span class="cy-step-n">{s.n}</span>
+        <details class="cy-more">
+          <summary>{s.title}</summary>
+          <p>{s.desc}</p>
+        </details>
+      </li>
     ))}
-  </div>
+  </ol>
 </section>
 
-<!-- CTA estilo consola (cierre propio de esta página) -->
+<!-- CTA de cristal con el prompt de consola -->
 <section class="container section">
-  <div class="card cy-cta" data-reveal>
-    <p class="cy-cta-prompt">{content.hero.termTitle} <span class="cy-cta-cmd">./diagnostico --start</span></p>
+  <div class="glass cy-cta" data-reveal>
+    <p class="cy-cta-prompt" data-demo>{content.hero.termTitle} <span class="cy-cta-cmd">./diagnostico --start</span></p>
     <h2>{content.cta.title}</h2>
     <p class="cy-cta-lead">{content.cta.lead}</p>
     <a class="btn btn-primary" href={SITE.whatsapp} target="_blank" rel="noreferrer">{content.cta.button}</a>
@@ -149,6 +165,17 @@ const svc: Record<string, string> = {
     0% { background-position: 0 -120%; }
     100% { background-position: 0 120%; }
   }
+  .term-head, .fw-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); }
+  .term-status { color: var(--accent); }
+  .term-line { margin-top: 0.6rem; min-height: 1.4rem; color: var(--accent-2); font-size: 0.9rem; word-break: break-word; }
+  .term-cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); margin-left: 3px; vertical-align: text-bottom; animation: cyBlink 1s step-end infinite; }
+  @keyframes cyBlink { 50% { opacity: 0; } }
+  .fw-head { margin-bottom: 0.5rem; }
+  .fw-live { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent); }
+  .fw-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: cyPulse 1.6s ease-in-out infinite; }
+  @keyframes cyPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .fw-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: 0.85rem; }
+  .fw-row .ok { color: var(--accent); }
 
   /* ticker de operaciones */
   .cy-ticker {
@@ -159,72 +186,118 @@ const svc: Record<string, string> = {
   }
   .cy-ticker-track { display: flex; width: max-content; animation: cyTicker 28s linear infinite; }
   .cy-ticker-seg { display: flex; }
-  .cy-tick {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    padding: 0.55rem 1.4rem;
-    white-space: nowrap;
-  }
+  .cy-tick { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); padding: 0.55rem 1.4rem; white-space: nowrap; }
   .cy-tick::first-letter { color: var(--accent); }
-  @keyframes cyTicker {
-    to { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cy-ticker-track { animation: none; }
-    .term::after { animation: none; display: none; }
-  }
+  @keyframes cyTicker { to { transform: translateX(-50%); } }
 
-  /* CTA consola */
-  .cy-cta {
-    border-left: 3px solid var(--accent);
-    padding: clamp(1.4rem, 4vw, 2.2rem);
-  }
-  .cy-cta-prompt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 0.8rem; }
-  .cy-cta-cmd { color: var(--accent); }
-  .cy-cta h2 { margin-bottom: 0.4rem; }
-  .cy-cta-lead { color: var(--muted); max-width: 60ch; }
-  .cy-cta .btn { margin-top: 0.6rem; }
-  .cta-contact { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; }
-  .term-head, .fw-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); }
-  .term-status { color: var(--accent); }
-  .term-line { margin-top: 0.6rem; min-height: 1.4rem; color: var(--accent-2); font-size: 0.9rem; word-break: break-word; }
-  .term-cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); margin-left: 3px; vertical-align: text-bottom; animation: cyBlink 1s step-end infinite; }
-  @keyframes cyBlink { 50% { opacity: 0; } }
-
-  .fw-head { margin-bottom: 0.5rem; }
-  .fw-live { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent); }
-  .fw-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: cyPulse 1.6s ease-in-out infinite; }
-  @keyframes cyPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .fw-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: 0.85rem; }
-  .fw-row .ok { color: var(--accent); }
-
+  /* Servicios: bento 4 columnas; Blue Team y Agentes van anchas */
+  .cy-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(210px, auto); grid-auto-flow: dense; gap: 1rem; margin-top: 1.2rem; }
+  .cy-svc { position: relative; display: flex; flex-direction: column; padding: 1.4rem; overflow: hidden; }
+  .cy-svc--wide { grid-column: span 2; }
+  .cy-svc > :not(.cy-svc-bg) { position: relative; z-index: 1; }
+  .cy-svc h3 { margin: 0.2rem 0 0.35rem; font-size: 1.12rem; letter-spacing: -0.01em; }
+  .cy-svc p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
   .svc-top { display: flex; justify-content: space-between; align-items: center; }
+  /* el ícono en grande, de marca de agua, gira un poco al pasar el puntero */
+  .cy-svc-bg { position: absolute; right: -18px; bottom: -22px; width: 120px; height: 120px; color: var(--accent); opacity: 0.07; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
+  .cy-svc--wide .cy-svc-bg { width: 170px; height: 170px; right: 4%; bottom: -30px; }
+  .cy-svc-bg :global(svg) { width: 100%; height: 100%; }
+  @media (hover: hover) and (pointer: fine) {
+    .cy-svc:hover .cy-svc-bg { transform: rotate(-8deg) scale(1.08); opacity: 0.13; }
+  }
 
+  /* Plegables (stack de cada servicio y descripción de cada fase) */
+  .cy-more { margin-top: auto; padding-top: 0.8rem; }
+  .cy-more summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 44px; cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); letter-spacing: 0.04em; }
+  .cy-more summary::-webkit-details-marker { display: none; }
+  .cy-more summary::after { content: '+'; font-size: 1.1rem; line-height: 1; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .cy-more[open] summary::after { transform: rotate(45deg); }
+  .cy-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .cy-more .pill-row { margin-top: 0.2rem; }
+
+  /* Telemetría */
   .cy-telemetry { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.2rem; }
   .tele-map { padding: 0; overflow: hidden; }
-  .tele-map-head { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--line); }
+  .tele-map-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--line); }
   .tele-legend { color: var(--accent); }
   .globe { display: block; width: 100%; height: 300px; }
-  .tele-meters { display: flex; flex-direction: column; gap: 1.1rem; justify-content: center; }
+  .tele-meters { display: flex; flex-direction: column; gap: 1.1rem; justify-content: center; padding: 1.4rem; }
   .meter-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; }
   .meter-val { color: var(--text); }
   .meter-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); overflow: hidden; }
   .meter-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-3)); border-radius: 999px; }
 
-  .cy-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
-  .cy-tool { display: flex; align-items: center; gap: 0.7rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.9rem; background: color-mix(in srgb, var(--panel) 80%, transparent); }
+  /* Herramientas: franja con desplazamiento continuo y bordes que se desvanecen */
+  .cy-marquee { margin-top: 1.2rem; padding: 0.9rem 0; overflow: hidden; border-radius: 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .cy-marquee-track { display: flex; width: max-content; animation: cyTicker 32s linear infinite; }
+  .cy-marquee-seg { display: flex; gap: 0.8rem; padding-right: 0.8rem; }
+  .cy-tool { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--glass-edge); background: color-mix(in srgb, var(--panel) 50%, transparent); white-space: nowrap; }
   .cy-tool img { width: 26px; height: 26px; }
-  .cy-tool span { font-family: var(--font-mono); font-size: 0.85rem; min-width: 0; overflow-wrap: anywhere; }
+  .cy-tool span { font-family: var(--font-mono); font-size: 0.85rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .cy-marquee:hover .cy-marquee-track { animation-play-state: paused; }
+  }
 
+  /* Método: stepper con una línea que se dibuja al entrar */
+  .cy-steps { position: relative; list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .cy-step { display: flex; flex-direction: column; padding: 1.2rem 1.3rem 0.6rem; }
+  .cy-step-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: var(--bg); }
+  .cy-step .cy-more { margin-top: 0.5rem; padding-top: 0; }
+  .cy-step summary { font-family: var(--font-title); font-size: 1.02rem; color: var(--text); letter-spacing: -0.01em; }
+  .cy-step summary::after { color: var(--accent); }
+  .cy-step p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+  /* CTA de cristal con borde de consola */
+  .cy-cta { border-left: 3px solid var(--accent); padding: clamp(1.4rem, 4vw, 2.2rem); }
+  .cy-cta-prompt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 0.8rem; overflow-wrap: anywhere; }
+  .cy-cta-cmd { color: var(--accent); }
+  .cy-cta h2 { margin-bottom: 0.4rem; }
+  .cy-cta-lead { color: var(--muted); max-width: 60ch; }
+  .cy-cta .btn { margin-top: 0.6rem; }
+  .cta-contact { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cy-more[open] > :not(summary) { animation: cyAbre 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cy-steps::before { transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+    .cy-steps.is-visible::before { transform: none; }
+  }
+  @keyframes cyAbre { from { opacity: 0; transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cy-ticker-track { animation: none; }
+    .term::after { animation: none; display: none; }
+    .term-cursor, .fw-dot { animation: none; }
+    /* sin marquee: los logos quedan quietos, en una sola copia que se acomoda */
+    .cy-marquee { -webkit-mask-image: none; mask-image: none; padding: 0.9rem; }
+    .cy-marquee-track { animation: none; width: auto; }
+    .cy-marquee-seg { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+    .cy-marquee-seg[aria-hidden] { display: none; }
+  }
+
+  @media (max-width: 839px) {
+    /* en una o dos columnas: número y título en fila, para no gastar alto */
+    .cy-step { flex-direction: row; align-items: flex-start; gap: 0.9rem; padding-top: 0.8rem; }
+    .cy-step .cy-more { flex: 1; margin-top: 0; }
+  }
+  @media (min-width: 560px) {
+    .cy-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (min-width: 840px) {
-    .cy-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cy-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* la línea pasa por el centro de los números */
+    .cy-steps::before { content: ''; position: absolute; left: 2rem; right: 2rem; top: calc(1.2rem + 22px); height: 1px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); }
+    .cy-step { position: relative; z-index: 1; background-clip: padding-box; }
   }
   @media (min-width: 980px) {
     .cy-hero { grid-template-columns: 1.1fr 0.9fr; gap: 2.6rem; }
     .cy-telemetry { grid-template-columns: 1.4fr 1fr; }
     .globe { height: 340px; }
+  }
+  @media (max-width: 860px) {
+    .cy-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .cy-bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .cy-svc--wide { grid-column: span 1; }
   }
 </style>
 
