@@ -55,7 +55,6 @@
 @keyframes bbSpin { to { --bb-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .border-beam::after { display: none; } }
 
-
 .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); margin-bottom: 0.7rem; }
 .ico.red { color: var(--crit); background: color-mix(in srgb, var(--crit) 14%, transparent); }
 .ico svg { width: 24px; height: 24px; }
@@ -64,9 +63,6 @@
 
 .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
 .pill { border: 1px solid var(--line); border-radius: 999px; padding: 0.24rem 0.62rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
-
-.list-cards { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.6rem; grid-template-columns: 1fr; }
-.list-cards li { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 0.75rem 0.9rem; background: color-mix(in srgb, var(--panel) 80%, transparent); }
 
 .cta-box { text-align: center; padding: clamp(1.6rem, 5vw, 2.6rem); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--panel)), var(--panel)); }
 .cta-box p { color: var(--muted); }
@@ -92,7 +88,6 @@
 .arm .more { margin-top: auto; color: var(--accent); font-weight: 600; font-family: var(--font-mono); font-size: 0.85rem; }
 
 @media (min-width: 840px) {
-  .list-cards { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: repeat(2, 1fr); }
 }
 
