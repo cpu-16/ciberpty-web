@@ -168,7 +168,7 @@ const { content, locale } = Astro.props;
   .a-hero-visual { position: relative; display: grid; place-items: center; padding: 0.5rem 0; }
 
   /* QUÉ HACE POR TI: 4 tarjetas, cada una con su microanimación */
-  .a-what { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.2rem; }
+  .a-what { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
   .a-w { padding: 1.3rem; display: flex; flex-direction: column; gap: 0.3rem; }
   .a-w h3 { margin: 0.9rem 0 0; font-size: 1.15rem; }
   .a-w p { margin: 0; color: var(--muted); font-size: 0.88rem; }
@@ -180,7 +180,7 @@ const { content, locale } = Astro.props;
   .d-check b { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 18%, transparent); width: 70%; }
   .d-check li:nth-child(2) b { width: 52%; }
   .d-check li:nth-child(3) b { width: 62%; }
-  .d-reply { display: grid; width: 100%; }
+  .d-reply { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
   .d-reply > * { grid-area: 1 / 1; align-self: center; }
   .d-dots { display: flex; gap: 4px; padding: 0.6rem 0.8rem; border-radius: 14px; width: max-content; background: color-mix(in srgb, var(--text) 8%, transparent); }
   .d-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
@@ -272,8 +272,8 @@ const { content, locale } = Astro.props;
   .a-spot .btn { margin-top: 0.6rem; }
   .a-cta-contact { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.82rem; }
 
-  @media (max-width: 860px) { .a-what { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .a-what { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .a-what { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .a-what { grid-template-columns: minmax(0, 1fr); } }
   @media (min-width: 840px) {
     .a-day { grid-template-columns: 0.9fr 1.1fr; gap: 2.4rem; }
     .a-steps { grid-template-columns: repeat(3, 1fr); }
