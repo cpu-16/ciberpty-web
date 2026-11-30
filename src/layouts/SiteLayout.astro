@@ -6,7 +6,7 @@ import '../styles/site.css';
 import '../styles/motion.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { type Locale, type PageKey } from '../utils/site';
+import { PAGES, type Locale, type PageKey } from '../utils/site';
 
 interface Props {
   locale: Locale;
@@ -17,6 +17,8 @@ interface Props {
 }
 
 const { locale, pageKey, title, description, cinematic = false } = Astro.props;
+const urls = PAGES[pageKey];
+const abs = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
@@ -31,6 +33,10 @@ const { locale, pageKey, title, description, cinematic = false } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/og-image.svg" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={abs(urls[locale])} />
+    <link rel="alternate" hreflang="es" href={abs(urls.es)} />
+    <link rel="alternate" hreflang="en" href={abs(urls.en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(urls.es)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <script is:inline>
