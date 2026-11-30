@@ -30,31 +30,28 @@ export const homeEn = {
     ]
   },
   voz: {
-    title: 'Send a voice note. Your assistant takes it from there.',
-    lead: 'Your AI assistant on Telegram organizes to-dos, drafts replies and remembers what you tell it. I set it up with you, around your day and your business.',
     chat: {
-      label: 'Sample conversation with the assistant',
-      name: 'Your assistant',
-      status: 'online',
       voiceLength: '0:12',
-      voiceAlt: 'Voice note: remind me to pay the power bill on Friday, book the supplier meeting on Tuesday and reply to Marta about the quote.',
-      reply: 'Done. Here is what came out of your note:',
-      done: [
-        'I’ll remind you Friday at 8:00 a.m. to pay the power bill.',
-        'Booked the supplier meeting for Tuesday at 10:00 a.m.',
-        'Your reply to Marta with the quote is ready.'
-      ],
-      time: '7:42 a.m.'
+      reply: 'Done, here it is:',
+      done: ['Pay the power bill Friday', 'Meeting Tuesday, 10:00', 'Reply to Marta, ready']
     }
   },
-  cyber: {
-    title: 'I also take care of your operation’s security.',
-    desc: 'I review your infrastructure, respond to incidents and watch what can’t go down. And I automate what your team still does by hand.',
-    cta: 'See Cybersecurity'
+  services: {
+    kicker: 'What we do',
+    title: 'Four things,',
+    accent: 'done right.',
+    items: [
+      { key: 'agents', tag: '01 / agents', title: 'AI agents', line: 'It listens to your voice and gets things done.' },
+      { key: 'apps', tag: '02 / apps', title: 'Apps and PWAs', line: 'They install from the browser.' },
+      { key: 'flows', tag: '03 / flows', title: 'Automation', line: 'What you do by hand runs on its own.' },
+      { key: 'cyber', tag: '04 / cyber', title: 'Cybersecurity', line: 'I review, respond and keep watch.' }
+    ],
+    term: ['$ check server', '✓ 0 critical', 'watching']
   },
   close: {
-    title: 'You talk to me directly.',
-    desc: 'I’m Gilberto Ramos. I set up your assistant, we fine-tune it together during the first week, and I’m around whenever you need me.',
+    title: 'You talk to me',
+    accent: 'directly.',
+    meta: 'Gilberto Ramos · Panama · same-day replies',
     cta: 'Message me on WhatsApp'
   }
 };

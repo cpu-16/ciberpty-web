@@ -1,8 +1,8 @@
 ---
 import { SITE, pagePath, type Locale } from '../../utils/site';
 import CinematicHero from './CinematicHero.astro';
-import NotaDeVoz from './NotaDeVoz.astro';
 import ProjectsBento from './ProjectsBento.astro';
+import ServicesBento from './ServicesBento.astro';
 import { openCount } from '../../content/projects';
 
 interface Props {
@@ -29,25 +29,17 @@ const abiertos = openCount();
   })}
 </section>
 <ProjectsBento locale={locale} content={content.projects} />
-<NotaDeVoz content={content.voz} />
+<ServicesBento locale={locale} content={content.services} voz={content.voz} anchor={content.projects.anchor} />
 
-<section class="ciber" aria-labelledby="ciber-title">
-  <div class="container ciber-grid">
-    <h2 id="ciber-title">{content.cyber.title}</h2>
+<section class="container cierre">
+  <div class="glass cierre-card" data-reveal>
     <div>
-      <p>{content.cyber.desc}</p>
-      <a class="caso-link" href={pagePath('cyber', locale)}>{content.cyber.cta}</a>
+      <h2>{content.close.title} <span class="acc">{content.close.accent}</span></h2>
+      <p>{content.close.meta}</p>
     </div>
-  </div>
-</section>
-
-<section class="cierre" aria-labelledby="cierre-title">
-  <div class="container">
-    <h2 id="cierre-title">{content.close.title}</h2>
-    <p>{content.close.desc}</p>
     <div class="cierre-ctas">
       <a class="cierre-btn" href={SITE.whatsapp} target="_blank" rel="noreferrer">{content.close.cta}</a>
-      <a class="caso-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="cierre-btn cierre-btn--ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
   </div>
 </section>
@@ -91,29 +83,20 @@ const abiertos = openCount();
     .cifra-l { margin: 0; }
   }
 
-  /* Ciberseguridad: la segunda línea, en una franja oscura y sobria */
-  .ciber { background: var(--hero-bg); color: #eef3f1; padding: clamp(3.5rem, 8vw, 6rem) 0; border-block: 1px solid rgb(255 255 255 / 0.08); }
-  .ciber-grid { display: grid; gap: 1.2rem 3rem; align-items: start; }
-  .ciber h2 { color: #fff; font-size: clamp(1.7rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; max-width: 18ch; margin: 0; }
-  .ciber p { color: rgb(238 243 241 / 0.72); line-height: 1.65; max-width: 48ch; margin: 0 0 1rem; }
-  .ciber .caso-link { color: #fff; }
-  @media (min-width: 52em) { .ciber-grid { grid-template-columns: 1fr 1fr; } }
-
-  /* Cierre: una persona, dos formas de escribirle */
-  .cierre { padding: clamp(4.5rem, 10vw, 8rem) 0; }
-  .cierre h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); letter-spacing: -0.035em; margin: 0 0 1rem; text-wrap: balance; }
-  .cierre p { color: var(--muted); line-height: 1.65; max-width: 46ch; margin: 0 0 2rem; font-size: 1.05rem; }
-  .cierre-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+  .acc { color: var(--accent); }
+  .cierre { padding: clamp(4.5rem, 10vw, 7rem) 0 clamp(4.5rem, 10vw, 7rem); }
+  .cierre-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 2rem; padding: clamp(1.6rem, 4vw, 3rem); }
+  .cierre-card h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); letter-spacing: -0.035em; margin: 0; }
+  .cierre-card p { color: var(--muted); margin: 0.6rem 0 0; font-family: var(--font-mono); font-size: 0.8rem; }
+  .cierre-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
   .cierre-btn {
-    padding: 0.9rem 1.5rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--bg);
-    font-family: var(--font-display);
-    font-weight: 600;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.8rem 1.5rem; border-radius: 999px;
+    background: var(--accent); color: var(--btn-primary-text); font-family: var(--font-display); font-weight: 600;
     transition: transform 0.15s ease, filter 0.2s ease;
   }
   .cierre-btn:hover { filter: brightness(1.08); }
   .cierre-btn:active { transform: scale(0.97); }
-  .caso-link:focus-visible, .cierre-btn:focus-visible, .caso-nota a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .cierre-btn--ghost { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 16%, transparent); font-family: var(--font-mono); font-weight: 500; font-size: 0.85rem; }
+  .cierre-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (max-width: 560px) { .cierre-ctas, .cierre-btn { width: 100%; } .cierre-btn { justify-content: center; } }
 </style>
