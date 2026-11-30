@@ -1,12 +1,14 @@
 ---
-import { SITE, pagePath, type Locale } from '../../utils/site';
+import { SITE } from '../../utils/site';
+import { openCount } from '../../content/projects';
 
 interface Props {
   content: any; // homeEs.heroCinematic | homeEn.heroCinematic
-  locale: Locale;
+  anchor: string; // id de la sección de proyectos (CTA secundario)
 }
 
-const { content: c, locale } = Astro.props;
+const { content: c, anchor } = Astro.props;
+const abiertos = openCount();
 ---
 
 <section class="cine-hero">
@@ -17,20 +19,21 @@ const { content: c, locale } = Astro.props;
 
   <aside class="glass-card cine-card anim-fade-up" style="animation-delay:.9s">
     <p class="cine-card-tag">{c.card.tag}</p>
-    <p class="cine-card-title">{c.card.title}</p>
-    <p class="cine-card-desc">{c.card.desc}</p>
+    <p class="cine-card-num" data-count={abiertos}>{abiertos}</p>
+    <p class="cine-card-desc">{c.card.label}</p>
   </aside>
 
   <div class="cine-content">
     <p class="cine-eyebrow anim-fade-up" style="animation-delay:.2s">{c.eyebrow}</p>
     <h1 class="cine-title anim-fade-up" style="animation-delay:.35s">
-      {c.title} <span class="cine-accent">{c.accent}</span>{c.titleEnd && ` ${c.titleEnd}`}<span class="cine-accent">.</span>
+      {c.title[0]}<br />{c.title[1]} <span class="cine-accent">{c.accent}.</span>
     </h1>
-    <p class="cine-sub anim-fade-up" style="animation-delay:.5s">{c.subtitle}</p>
-    <p class="cine-desc anim-fade-up" style="animation-delay:.6s">{c.desc}</p>
+    <p class="cine-sub anim-fade-up" style="animation-delay:.5s">
+      {c.subtitle.map((s: string, i: number) => (<>{i > 0 && <> <span class="cine-sep" aria-hidden="true">·</span> </>}<span class="cine-sub-item">{s}</span></>))}
+    </p>
     <div class="cine-ctas anim-fade-up" style="animation-delay:.75s">
       <a class="cine-btn cine-btn-primary" href={SITE.whatsapp} target="_blank" rel="noreferrer">{c.ctaPrimary}</a>
-      <a class="cine-btn cine-btn-light" href={pagePath('assistants', locale)}>{c.ctaSecondary}</a>
+      <a class="cine-btn cine-btn-light" href={`#${anchor}`}>{c.ctaSecondary}</a>
     </div>
     <p class="cine-trust anim-fade-up" style="animation-delay:.9s">{c.trustLine}</p>
   </div>
@@ -108,7 +111,7 @@ const { content: c, locale } = Astro.props;
     text-transform: uppercase;
     letter-spacing: -0.05em;
     line-height: 1.05;
-    font-size: clamp(3rem, 8vw, 6rem);
+    font-size: clamp(1.75rem, 10.5vw, 6rem);
     color: #f2f7f5;
     margin: 0 0 0.5rem;
   }
@@ -118,15 +121,10 @@ const { content: c, locale } = Astro.props;
     font-weight: 300;
     font-size: clamp(1.125rem, 2.5vw, 1.875rem);
     color: rgba(230, 237, 243, 0.8);
-    margin: 0 0 0.6rem;
+    margin: 0 0 1.6rem;
   }
-  .cine-desc {
-    font-weight: 300;
-    font-size: clamp(0.875rem, 1.5vw, 1.1rem);
-    color: #7d8a9a;
-    max-width: 34rem;
-    margin: 0 0 1.5rem;
-  }
+  .cine-sep { color: var(--cine-accent); opacity: 0.7; margin: 0 0.2em; }
+  .cine-sub-item { white-space: nowrap; }
   .cine-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
   .cine-btn {
     padding: 0.85rem 1.7rem;
@@ -159,7 +157,18 @@ const { content: c, locale } = Astro.props;
     display: none;
   }
   .cine-card-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--cine-accent); margin: 0 0 0.4rem; }
-  .cine-card-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: #f2f7f5; margin: 0 0 0.3rem; }
-  .cine-card-desc { font-size: 0.72rem; color: rgba(230, 237, 243, 0.65); margin: 0; }
+  .cine-card-num { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; letter-spacing: -0.04em; line-height: 1; color: #f2f7f5; margin: 0 0 0.3rem; }
+  .cine-card-desc { font-size: 0.82rem; color: rgba(230, 237, 243, 0.7); margin: 0; }
+  @media (max-width: 560px) {
+    .cine-ctas { flex-direction: column; align-items: stretch; }
+    .cine-btn { text-align: center; }
+  }
+  /* parallax: el video sube un poco al salir de pantalla (sin soporte: quieto) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cine-media { animation: cine-par linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+      @keyframes cine-par { to { transform: translateY(18%); } }
+    }
+  }
   @media (min-width: 900px) { .cine-card { display: block; } }
 </style>

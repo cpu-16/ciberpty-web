@@ -50,11 +50,26 @@ for (const tema of ['dark', 'light']) for (const w of [390, 1440]) {
   for (const p of PAGINAS) {
     errs.length = 0;
     await goto(pg, base + p); await recorrer(pg);
+    // vista normal además de la página completa: la captura completa estira el alto y esconde la tarjeta del hero
+    await pg.screenshot({ path: out + '/' + slug(p) + '-' + w + '-' + tema + '-vista.png' });
     await pg.screenshot({ path: out + '/' + slug(p) + '-' + w + '-' + tema + '.png', fullPage: true });
     if (tema === 'dark' && w === 1440 && await pg.locator('[data-filtros]').count()) {
       const f = await filtrosOk(pg); check('chromium filtros ' + p, !f.length, f.join(' · '));
     }
     check('chromium sin errores ' + tema + ' ' + w + ' ' + p, !errs.length, errs[0]);
+  }
+  await ctx.close();
+}
+{
+  const ctx = await cr.newContext({ viewport: { width: 320, height: 700 } });
+  const pg = await ctx.newPage();
+  for (const p of PAGINAS) {
+    await goto(pg, base + p); await pg.waitForTimeout(500);
+    const r = await pg.evaluate(() => {
+      const h = document.querySelector('.cine-title');
+      return { sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth, h1: h ? h.scrollWidth - h.clientWidth : 0 };
+    });
+    check('320 sin desborde ' + p, r.sw <= r.vw && r.h1 <= 0, 'scroll ' + r.sw + '/' + r.vw + (r.h1 > 0 ? ' · título +' + r.h1 + 'px' : ''));
   }
   await ctx.close();
 }

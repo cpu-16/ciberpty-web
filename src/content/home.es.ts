@@ -1,22 +1,33 @@
 export const homeEs = {
-  title: 'CiberPTY | Asistentes de IA y ciberseguridad en Panamá',
+  title: 'CiberPTY | Agentes de IA, apps y ciberseguridad en Panamá',
   description:
-    'Tu asistente de IA en Telegram: le mandas una nota de voz y deja hechos tus pendientes. Proyectos en línea como Tiembla y AgenteTVN, y ciberseguridad para tu operación.',
+    'Construimos con IA: agentes, apps, automatización y ciberseguridad. Proyectos en línea que puedes abrir hoy, como Tiembla, Rinde y Plenas507.',
   heroCinematic: {
     eyebrow: 'CIBERPTY — PANAMÁ',
-    title: 'Tu agente personal de',
+    title: ['Construimos', 'con'],
     accent: 'IA',
-    titleEnd: '',
-    subtitle: 'Conversa. Organiza. Recuerda.',
-    desc: 'Una IA que habla contigo por chat o voz, organiza tu día y recuerda lo que importa. Y si tu operación lo necesita: ciberseguridad y automatización.',
+    subtitle: ['Agentes', 'Apps', 'Automatización', 'Ciberseguridad'],
     ctaPrimary: 'Escríbeme por WhatsApp',
-    ctaSecondary: 'Ver Asistentes de IA',
+    ctaSecondary: 'Ver proyectos',
     trustLine: 'Hecho en Panamá · Datos privados · Disponible 24/7',
-    card: {
-      tag: '[ 2026 ]',
-      title: 'Agentes con memoria',
-      desc: 'Tu asistente corre en su propio espacio privado, con lo que tú usas.'
-    }
+    card: { tag: '[ PROYECTOS ]', label: 'que puedes abrir hoy' }
+  },
+  stats: [
+    { kind: 'projects', label: 'proyectos que puedes abrir hoy' },
+    { kind: 'number', value: 3, label: 'premios en 2026' },
+    { kind: 'number', value: 83, suffix: ' mil', label: 'vistas del mapa de Tiembla' }
+  ],
+  projects: {
+    anchor: 'proyectos',
+    kicker: 'Proyectos',
+    title: 'Ábrelo hoy.',
+    filters: [
+      { key: 'all', label: 'Todo' },
+      { key: 'app', label: 'Apps' },
+      { key: 'ia', label: 'Agentes IA' },
+      { key: 'datos', label: 'Datos' },
+      { key: 'premio', label: 'Premiados' }
+    ]
   },
   voz: {
     title: 'Mándale una nota de voz. Tu asistente se encarga del resto.',
