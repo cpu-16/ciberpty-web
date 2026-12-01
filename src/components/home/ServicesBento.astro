@@ -26,30 +26,32 @@ const onda = [6, 11, 16, 9, 14, 18, 10, 7, 15, 12];
         <h3>{agents.title}</h3>
         <p>{agents.line}</p>
       </div>
-      <div class="fig-agent" aria-hidden="true">
-      <img class="orb" src="/img/orb-agent.webp" width="720" height="480" loading="lazy" decoding="async" alt="" />
-      <div class="chat" data-demo>
-        <div class="bub">
-          <span class="play"></span>
-          <span class="wave">{onda.map((h) => <i style={`--h:${h / 18}`} />)}</span>
-          <span class="len">{c.chat.voiceLength}</span>
+      <div class="fig fig--agent" aria-hidden="true">
+        <img class="orb" src="/img/orb-agent.webp" width="720" height="480" loading="lazy" decoding="async" alt="" />
+        <div class="chat" data-demo>
+          <div class="bub">
+            <span class="play"></span>
+            <span class="wave">{onda.map((h) => <i style={`--h:${h / 18}`} />)}</span>
+            <span class="len">{c.chat.voiceLength}</span>
+          </div>
+          <div class="rep">
+            <p>{c.chat.reply}</p>
+            <ul>{c.chat.done.map((d: string) => <li>{d}</li>)}</ul>
+          </div>
         </div>
-        <div class="rep">
-          <p>{c.chat.reply}</p>
-          <ul>{c.chat.done.map((d: string) => <li>{d}</li>)}</ul>
-        </div>
-      </div>
       </div>
     </a>
 
     <a class="glass sv sv--wide" href={`#${anchor}`} data-set-filtro="app" data-reveal>
-      <div class="sv-txt sv-txt--narrow">
+      <div class="sv-txt">
         <span class="sv-tag">{apps.tag}</span>
         <h3>{apps.title}</h3>
         <p>{apps.line}</p>
       </div>
-      <div class="phones" aria-hidden="true">
-        {['rinde', 'tunave', 'surco'].map((s) => <img src={`/trabajo/${s}-movil.webp`} width="390" height="844" loading="lazy" decoding="async" alt="" />)}
+      <div class="fig fig--apps" aria-hidden="true">
+        <div class="phones">
+          {['rinde', 'tunave', 'surco'].map((s) => <img src={`/trabajo/${s}-movil.webp`} width="390" height="844" loading="lazy" decoding="async" alt="" />)}
+        </div>
       </div>
     </a>
 
@@ -59,23 +61,28 @@ const onda = [6, 11, 16, 9, 14, 18, 10, 7, 15, 12];
         <h3>{flows.title}</h3>
         <p>{flows.line}</p>
       </div>
-      <div class="flow" aria-hidden="true">
-        <b><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></b>
-        <b><img src="/icons/n8n.svg" alt="" width="24" height="24" loading="lazy" /></b>
-        <b><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="M4 10h16M9 3v4M15 3v4M9.5 15l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></b>
-        <s></s>
+      <div class="fig fig--flow" aria-hidden="true">
+        <div class="flow">
+          <b><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></b>
+          <b><img src="/icons/n8n.svg" alt="" width="24" height="24" loading="lazy" /></b>
+          <b><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="M4 10h16M9 3v4M15 3v4M9.5 15l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></b>
+          <s></s>
+        </div>
       </div>
     </div>
 
     <a class="glass sv" href={pagePath('cyber', locale)} data-reveal>
       <div class="sv-txt">
         <span class="sv-tag">{cyber.tag}</span>
-        <span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
         <h3>{cyber.title}</h3>
         <p>{cyber.line}</p>
       </div>
-      <div class="term" data-demo aria-hidden="true">
-        {c.term[0]}<br /><span class="ok">{c.term[1]}</span> · {c.term[2]} <span class="caret"></span>
+      <div class="fig fig--cyber" aria-hidden="true">
+        <span class="radar"><i></i><i></i></span>
+        <span class="shield"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" /><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        <div class="term" data-demo>
+          {c.term[0]}<br /><span class="ok">{c.term[1]}</span> · {c.term[2]} <span class="caret"></span>
+        </div>
       </div>
     </a>
   </div>
@@ -86,64 +93,79 @@ const onda = [6, 11, 16, 9, 14, 18, 10, 7, 15, 12];
   .serv-head { margin-bottom: 1.6rem; }
   .serv-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.02; margin: 0.5rem 0 0; }
 
-  .serv { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(210px, auto); gap: 1rem; }
+  .serv { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(330px, auto); gap: 1rem; }
   .sv--big { grid-column: span 2; grid-row: span 2; }
   .sv--wide { grid-column: span 2; }
-  .sv { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem; overflow: hidden; color: var(--text); }
+  .sv { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.5rem; overflow: hidden; color: var(--text); }
   a.sv:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .sv-txt { position: relative; z-index: 2; }
-  .sv-txt--narrow { max-width: 52%; }
   .sv-tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
   .sv h3 { margin: 0.5rem 0 0; font-size: 1.3rem; letter-spacing: -0.02em; }
-  .sv p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; max-width: 30ch; }
+  .sv-txt p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; max-width: 30ch; }
   .sv--big h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 
-  /* Figura del agente: el orbe en un marco siempre oscuro (en el tema claro también) y el chat encima */
-  .fig-agent { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 7.5rem 1rem 1rem; border-radius: 18px; overflow: hidden; background: #050608; border: 1px solid rgba(255, 255, 255, 0.07); }
+  /* Figura de cada tarjeta: un panel siempre oscuro (en los dos temas) que llena todo lo que queda bajo el título */
+  .fig {
+    position: relative; flex: 1; min-height: 200px; border-radius: 18px; overflow: hidden;
+    background: #050608; border: 1px solid rgba(255, 255, 255, 0.07);
+    --accent: #00ff9c; --muted: #93a1b1; color: #e6edf3;
+  }
+  /* las figuras se miden por el ancho del panel (cqw); el alto en cq se resolvía en 0 en escritorio */
+  .fig--apps, .fig--flow, .fig--cyber { container-type: inline-size; }
+
+  /* Agentes: el orbe y, encima, la nota de voz con la respuesta */
+  .fig--agent { display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 7.5rem 1rem 1rem; }
   .orb { position: absolute; left: 0; right: 0; top: -12%; width: 100%; height: 78%; object-fit: cover; object-position: center 42%; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
-  .fig-agent .chat { position: relative; padding: 0; background: none; border: 0; }
-  /* Chat de muestra: siempre oscuro, como el teléfono */
-  .chat { display: flex; flex-direction: column; gap: 0.55rem; padding: 1rem; border-radius: 18px; background: rgba(8, 12, 16, 0.6); border: 1px solid rgba(255, 255, 255, 0.07); color: #e6edf3; }
+  .chat { position: relative; display: flex; flex-direction: column; gap: 0.55rem; }
   .bub { align-self: flex-end; display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.85rem; border-radius: 16px 16px 4px 16px; background: rgba(0, 255, 156, 0.14); border: 1px solid rgba(0, 255, 156, 0.3); font-family: var(--font-mono); font-size: 0.74rem; }
-  .play { width: 22px; height: 22px; border-radius: 50%; background: #00ff9c; position: relative; flex: none; }
+  .play { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); position: relative; flex: none; }
   .play::after { content: ''; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-left: 7px solid #04140d; border-block: 5px solid transparent; }
   .wave { display: flex; gap: 3px; align-items: center; height: 18px; }
-  .wave i { width: 3px; height: 18px; border-radius: 2px; background: #00ff9c; transform: scaleY(var(--h, 0.5)); }
-  .rep { align-self: flex-start; padding: 0.7rem 0.9rem; border-radius: 16px 16px 16px 4px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.82rem; }
-  .rep p { margin: 0; color: #e6edf3; font-size: 0.82rem; max-width: none; }
+  .wave i { width: 3px; height: 18px; border-radius: 2px; background: var(--accent); transform: scaleY(var(--h, 0.5)); }
+  .rep { align-self: flex-start; padding: 0.7rem 0.9rem; border-radius: 16px 16px 16px 4px; background: rgba(12, 17, 23, 0.82); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.82rem; }
+  .rep p { margin: 0; font-size: 0.82rem; }
   .rep ul { list-style: none; margin: 0.35rem 0 0; padding: 0; }
   .rep li { margin: 0.2rem 0; }
-  .rep li::before { content: '✓ '; color: #00ff9c; }
+  .rep li::before { content: '✓ '; color: var(--accent); }
 
-  /* Teléfonos con capturas de apps reales */
-  .phones { position: absolute; right: 0.6rem; top: 0; bottom: 0; width: 44%; z-index: 1; }
-  .phones img { position: absolute; bottom: -40px; width: clamp(64px, 34%, 100px); height: auto; aspect-ratio: 92 / 170; object-fit: cover; object-position: top; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.14); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.8); transition: transform 0.6s var(--ease-glass); }
-  .phones img:nth-child(1) { left: 0; transform: rotate(-9deg); }
-  .phones img:nth-child(2) { left: 34%; transform: translateY(-14px); }
-  .phones img:nth-child(3) { left: 66%; transform: rotate(9deg); }
+  /* Apps: tres teléfonos reales en abanico, que se cortan abajo; el tamaño sale del panel (cq) */
+  .fig--apps { background: radial-gradient(110% 80% at 50% 115%, rgba(0, 255, 156, 0.24), transparent 62%), #050608; }
+  .phones { position: absolute; inset: 1.1rem 0 0; display: flex; justify-content: center; align-items: flex-start; }
+  .phones img { height: 112%; max-height: 80cqw; width: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; margin-inline: -3cqw; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.14); box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.85); transition: transform 0.6s var(--ease-glass); }
+  /* panel ancho (tarjeta wide en escritorio): los teléfonos se reparten y crecen para llenar */
+  @container (min-width: 420px) {
+    .phones { justify-content: space-evenly; }
+    .phones img { height: 150%; margin-inline: 0; }
+  }
+  .phones img:nth-child(1) { transform: rotate(-8deg) translateY(7%); }
+  .phones img:nth-child(2) { position: relative; z-index: 1; }
+  .phones img:nth-child(3) { transform: rotate(8deg) translateY(7%); }
   @media (hover: hover) and (pointer: fine) {
-    .sv:hover .phones img:nth-child(1) { transform: rotate(-14deg) translate(-8px, -10px); }
-    .sv:hover .phones img:nth-child(2) { transform: translateY(-28px); }
-    .sv:hover .phones img:nth-child(3) { transform: rotate(14deg) translate(8px, -10px); }
+    .sv:hover .phones img:nth-child(1) { transform: rotate(-12deg) translate(-6%, 5%); }
+    .sv:hover .phones img:nth-child(2) { transform: translateY(-5%); }
+    .sv:hover .phones img:nth-child(3) { transform: rotate(12deg) translate(6%, 5%); }
   }
 
-  /* Flujo de 3 nodos con un pulso que lo recorre (el pulso se mueve con transform, sin reflujo) */
-  .flow { position: relative; height: 60px; overflow: clip; }
-  .flow::before { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 60%, transparent), rgba(76, 201, 255, 0.5)); }
-  .flow b { position: absolute; z-index: 1; top: 50%; width: 52px; height: 52px; margin-top: -26px; display: grid; place-items: center; border-radius: 16px; color: var(--accent); background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-  .flow b svg, .flow b img { width: 24px; height: 24px; }
+  /* Automatización: lienzo punteado como el de un editor de flujos, con 3 nodos y un pulso que lo recorre */
+  .fig--flow { background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.3px) 0 0 / 18px 18px, radial-gradient(90% 70% at 50% 50%, rgba(0, 255, 156, 0.1), transparent 70%), #050608; }
+  .flow { --n: clamp(48px, 21cqw, 84px); position: absolute; left: 9%; right: 9%; top: 50%; height: var(--n); margin-top: calc(var(--n) / -2); overflow: clip; }
+  .flow::before { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 1px; background: linear-gradient(90deg, rgba(0, 255, 156, 0.6), rgba(76, 201, 255, 0.5)); }
+  .flow b { position: absolute; z-index: 1; top: 0; width: var(--n); height: var(--n); display: grid; place-items: center; border-radius: 28%; color: var(--accent); background: #0c1117; border: 1px solid rgba(0, 255, 156, 0.45); box-shadow: 0 0 24px -6px rgba(0, 255, 156, 0.35); }
+  .flow b svg, .flow b img { width: 42%; height: 42%; }
   .flow b:nth-child(1) { left: 0; }
-  .flow b:nth-child(2) { left: calc(50% - 26px); }
-  .flow b:nth-child(3) { right: 0; color: #4cc9ff; border-color: color-mix(in srgb, #4cc9ff 50%, transparent); }
+  .flow b:nth-child(2) { left: calc(50% - var(--n) / 2); }
+  .flow b:nth-child(3) { right: 0; color: #4cc9ff; border-color: rgba(76, 201, 255, 0.5); box-shadow: 0 0 24px -6px rgba(76, 201, 255, 0.35); }
   .flow s { position: absolute; inset: 0; transform: translateX(-100%); }
-  .flow s::after { content: ''; position: absolute; right: 2px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .flow s::after { content: ''; position: absolute; right: 2px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 
-  /* Escudo de la tarjeta de Ciber, con una línea de escaneo que lo recorre */
-  .shield { position: absolute; top: -0.2rem; right: 0; width: 64px; height: 64px; color: var(--accent); overflow: hidden; }
-  .shield svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); }
-  .shield::after { content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.8; transform: translateY(8px); }
-  /* Terminal */
-  .term { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); line-height: 1.7; }
+  /* Ciberseguridad: radar con ondas, el escudo escaneando y la terminal abajo */
+  .fig--cyber { background: radial-gradient(circle at 50% 40%, rgba(0, 255, 156, 0.16), transparent 60%), #050608; }
+  .radar { position: absolute; left: 50%; top: 40%; width: clamp(120px, 72cqw, 280px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(0, 255, 156, 0.14); }
+  .radar i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(0, 255, 156, 0.4); transform: scale(0.45); opacity: 0; }
+  .shield { --s: clamp(64px, 34cqw, 120px); position: absolute; left: 50%; top: 40%; width: var(--s); height: var(--s); transform: translate(-50%, -50%); color: var(--accent); overflow: hidden; }
+  .shield svg { width: 100%; height: 100%; filter: drop-shadow(0 0 12px rgba(0, 255, 156, 0.5)); }
+  .shield::after { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); transform: translateY(calc(var(--s) * 0.14)); }
+  .term { position: absolute; left: 1rem; right: 1rem; bottom: 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); line-height: 1.7; }
   .term .ok { color: var(--accent); }
   .caret { display: inline-block; width: 7px; height: 12px; background: var(--accent); vertical-align: -1px; }
 
@@ -153,23 +175,27 @@ const onda = [6, 11, 16, 9, 14, 18, 10, 7, 15, 12];
     .wave i:nth-child(3n) { animation-delay: -0.7s; }
     :global(.js-motion) .rep { opacity: 0; transform: translateY(8px); }
     .sv--big:global(.is-visible) .rep { animation: rep-in 0.6s var(--ease-glass) 1.4s forwards; }
-    .flow s { animation: run 2.4s linear infinite; }
     .orb { animation: orb-flota 7s ease-in-out infinite alternate; }
+    .flow s { animation: run 2.4s linear infinite; }
+    .radar i { animation: onda 3.2s ease-out infinite; }
+    .radar i:nth-child(2) { animation-delay: 1.6s; }
     .shield::after { animation: escaneo 2.6s ease-in-out infinite alternate; }
     .caret { animation: blink 1s steps(1) infinite; }
   }
   @keyframes wv { 50% { transform: scaleY(1); } }
   @keyframes rep-in { to { opacity: 1; transform: none; } }
   @keyframes orb-flota { to { transform: translateY(-8px); } }
-  @keyframes escaneo { from { transform: translateY(8px); } to { transform: translateY(54px); } }
   @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes run-v { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes onda { from { transform: scale(0.45); opacity: 0.9; } to { transform: scale(1); opacity: 0; } }
+  @keyframes escaneo { to { transform: translateY(calc(var(--s) * 0.82)); } }
   @keyframes blink { 50% { opacity: 0; } }
 
   @media (max-width: 860px) {
     .serv { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    /* carrusel, como los proyectos */
+    /* carrusel, como los proyectos; todas las tarjetas miden lo mismo y la figura llena lo que queda */
     .serv {
       grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; grid-auto-rows: auto;
       overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -178,5 +204,14 @@ const onda = [6, 11, 16, 9, 14, 18, 10, 7, 15, 12];
     .serv::-webkit-scrollbar { display: none; }
     .sv--big, .sv--wide { grid-column: auto; grid-row: auto; }
     .sv { scroll-snap-align: start; }
+    /* aquí el panel es alto y angosto: el flujo baja en vertical y la figura de ciber crece para llenarlo */
+    .flow { --n: clamp(56px, 26cqw, 84px); left: calc(50% - var(--n) / 2); right: auto; width: var(--n); top: 9%; bottom: 9%; height: auto; margin: 0; }
+    .flow::before { left: 50%; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; background: linear-gradient(180deg, rgba(0, 255, 156, 0.6), rgba(76, 201, 255, 0.5)); }
+    .flow b:nth-child(2) { left: 0; top: calc(50% - var(--n) / 2); }
+    .flow b:nth-child(3) { left: 0; right: auto; top: auto; bottom: 0; }
+    .flow s { transform: translateY(-100%); animation-name: run-v; }
+    .flow s::after { right: auto; top: auto; left: 50%; bottom: 2px; margin: 0 0 0 -4px; }
+    .radar { width: 92cqw; top: 42%; }
+    .shield { --s: 42cqw; top: 42%; }
   }
 </style>
